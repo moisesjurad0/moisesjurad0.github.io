@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moisés Jurado — from idea to operation (i18n mockup)</title>
+<meta name="description" id="metaDesc" content="Moisés Jurado: senior developer and architect in Peru. I cover the whole path: idea, architecture, code, infrastructure, deployment and operation.">
+<style>
+:root{
+  --bg:#fbfaf7;--surface:#ffffff;--surface2:#f1efe9;--text:#1c1b19;--muted:#55524b;--line:#d9d5ca;
+  --accent:#0b5cad;--accent-ink:#ffffff;--accent-soft:#e3eefa;--warn-bg:#fff1c2;--warn-ink:#4a3600;
+  --ph:#8a3b00;--ph-bg:#fff0e0;--code:#17202b;--code-ink:#e6edf5;--shadow:0 1px 2px rgba(0,0,0,.06),0 6px 20px rgba(0,0,0,.05);
+  --s1:#6a3fb5;--s2:#0b5cad;--s3:#0b7a5a;--s4:#9a5b00;--s5:#b3321f;--s6:#4a5568;
+}
+:root[data-theme="dark"]{
+  --bg:#12141a;--surface:#1b1e26;--surface2:#232733;--text:#eceae4;--muted:#b4b0a6;--line:#363b49;
+  --accent:#7fb6ff;--accent-ink:#0b1220;--accent-soft:#1d2a3d;--warn-bg:#4a3a00;--warn-ink:#ffe9a6;
+  --ph:#ffb27a;--ph-bg:#3a2616;--code:#0c0e13;--code-ink:#dfe7f1;--shadow:none;
+  --s1:#b79cf2;--s2:#7fb6ff;--s3:#5fd3a8;--s4:#f0b45a;--s5:#ff8f7d;--s6:#b6c0d2;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#12141a;--surface:#1b1e26;--surface2:#232733;--text:#eceae4;--muted:#b4b0a6;--line:#363b49;
+    --accent:#7fb6ff;--accent-ink:#0b1220;--accent-soft:#1d2a3d;--warn-bg:#4a3a00;--warn-ink:#ffe9a6;
+    --ph:#ffb27a;--ph-bg:#3a2616;--code:#0c0e13;--code-ink:#dfe7f1;--shadow:none;
+    --s1:#b79cf2;--s2:#7fb6ff;--s3:#5fd3a8;--s4:#f0b45a;--s5:#ff8f7d;--s6:#b6c0d2;
+  }
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;height:100dvh;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;overflow:hidden}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-999px;top:0;background:var(--accent);color:var(--accent-ink);padding:8px 14px;z-index:99}
+.skip:focus{left:8px;top:8px}
+.banner{background:var(--warn-bg);color:var(--warn-ink);text-align:center;font-size:.85rem;padding:6px 12px;font-weight:600;letter-spacing:.02em}
+/* language toggle: fixed corner, visible on every slide */
+.lang{position:fixed;top:3px;right:8px;z-index:60;display:inline-flex;border:1px solid var(--warn-ink);border-radius:8px;overflow:hidden;background:var(--surface);box-shadow:var(--shadow)}
+.lang button{border:0;background:transparent;color:var(--text);font:inherit;font-size:.8rem;font-weight:700;padding:3px 10px;cursor:pointer;line-height:1.5}
+.lang button+button{border-left:1px solid var(--line)}
+.lang button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+@media(max-width:620px){.banner{text-align:left;padding-right:110px}}
+header.top{position:relative;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:16px;min-height:56px}
+.brand{font-weight:700;text-decoration:none;color:var(--text);margin-right:auto}
+.brand small{display:block;font-weight:400;color:var(--muted);font-size:.72rem;line-height:1}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+nav a{display:block;padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--text);font-size:.93rem}
+nav a:hover{background:var(--surface2)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn:hover{filter:brightness(1.08)}
+.icon-btn{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:10px;padding:8px 11px;cursor:pointer;font:inherit}
+#menuBtn{display:none}
+@media(max-width:820px){
+  #menuBtn{display:inline-block}
+  nav{position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);display:none}
+  nav.open{display:block}
+  nav ul{flex-direction:column;padding:8px 20px 14px}
+}
+/* deck: horizontal slides */
+main{position:relative;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior:contain;scrollbar-width:none}
+main::-webkit-scrollbar{display:none}
+main:focus{outline:none}
+@media(prefers-reduced-motion:no-preference){main{scroll-behavior:smooth}}
+section.slide{flex:0 0 100%;min-width:0;display:flex;padding:28px 0 36px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scroll-snap-align:start;scroll-snap-stop:always;border-right:1px solid var(--line)}
+section.slide>.wrap{width:100%;margin:auto}
+.js section.slide>.wrap{transition:opacity .45s ease,transform .45s ease}
+.js section.slide:not(.on)>.wrap{opacity:.25;transform:translateX(28px)}
+@media(prefers-reduced-motion:reduce){.js section.slide>.wrap{transition:none}.js section.slide:not(.on)>.wrap{transform:none}}
+.hint{margin-top:18px;font-size:.88rem;color:var(--muted)}
+.hint kbd{font:inherit;font-weight:700;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 6px;background:var(--surface)}
+/* deck controls */
+.deck{display:flex;align-items:center;gap:12px;padding:8px 16px 10px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--bg) 94%,transparent);position:relative}
+.deck .icon-btn{min-width:44px;min-height:40px;font-weight:700}
+.deck .icon-btn:disabled{opacity:.4;cursor:default}
+.dots{list-style:none;margin:0 auto;padding:0;display:flex;gap:2px;align-items:center}
+.dot{border:0;background:transparent;padding:10px 5px;cursor:pointer;display:block}
+.dot i{display:block;width:10px;height:10px;border-radius:99px;background:var(--line);border:1px solid var(--muted);transition:width .25s,background .25s}
+.dot[aria-current="true"] i{width:28px;background:var(--accent);border-color:var(--accent)}
+.dot:hover i{background:var(--muted)}
+.dot:focus-visible{outline:3px solid var(--accent);outline-offset:1px;border-radius:6px}
+.count{margin:0;font-size:.88rem;color:var(--muted);white-space:nowrap}
+.count b{color:var(--text)}
+.prog{position:absolute;left:0;top:-1px;height:3px;width:100%;pointer-events:none}
+.prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .35s}
+@media(prefers-reduced-motion:reduce){.prog i,.dot i{transition:none}}
+@media(max-width:620px){.count .t{display:none}.deck{gap:6px;padding:6px 8px 8px}.dot{padding:10px 3px}.dot[aria-current="true"] i{width:20px}}
+h1{font-size:clamp(2rem,5.2vw,3.4rem);line-height:1.1;margin:.2em 0 .4em;letter-spacing:-.02em}
+h2{font-size:clamp(1.5rem,3.2vw,2rem);margin:0 0 .3em;letter-spacing:-.01em}
+h3{margin:0 0 .3em;font-size:1.08rem}
+.eyebrow{color:var(--muted);font-size:.85rem;text-transform:uppercase;letter-spacing:.09em;font-weight:600}
+.lead{font-size:1.15rem;color:var(--muted);max-width:62ch}
+.sub{color:var(--muted);max-width:68ch;margin:0 0 28px}
+.hero-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:36px;align-items:center}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr}}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.avatar{aspect-ratio:1;border-radius:24px;background:repeating-linear-gradient(45deg,var(--surface2),var(--surface2) 12px,var(--surface) 12px,var(--surface) 24px);border:1px dashed var(--line);display:grid;place-items:center;text-align:center;color:var(--muted);font-size:.9rem;padding:16px;max-width:300px;justify-self:center;width:100%}
+.ph{background:var(--ph-bg);color:var(--ph);border:1px dashed var(--ph);border-radius:6px;padding:0 6px;font-weight:600;font-size:.92em;white-space:nowrap}
+/* slogan picker */
+.picker{margin:14px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.picker .lbl{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:4px 12px;font:inherit;font-size:.88rem;font-weight:700;cursor:pointer}
+.chip small{font-weight:600;color:var(--muted);margin-left:4px}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.chip[aria-pressed="true"] small{color:var(--accent-ink)}
+.tone{margin:6px 0 0;font-size:.85rem;color:var(--muted)}
+/* pipeline */
+.pipe{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:0;counter-reset:st}
+.pipe li{position:relative}
+.pipe a{display:block;height:100%;padding:14px 12px 16px;background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--c);text-decoration:none;color:var(--text);box-shadow:var(--shadow);margin-left:-1px}
+.pipe li:first-child a{border-radius:12px 0 0 12px;margin-left:0}
+.pipe li:last-child a{border-radius:0 12px 12px 0}
+.pipe a:hover{background:var(--surface2)}
+.pipe .n{font-size:.75rem;color:var(--muted);font-weight:700}
+.pipe b{display:block;color:var(--c);font-size:1.05rem}
+.pipe span.d{display:block;font-size:.82rem;color:var(--muted);line-height:1.35;margin:.2em 0 .5em}
+.pipe .ev{font-size:.78rem;font-weight:600;color:var(--accent)}
+.pipe li:not(:last-child) a::after{content:"";position:absolute;right:-9px;top:50%;width:16px;height:16px;background:var(--surface);border-top:1px solid var(--line);border-right:1px solid var(--line);transform:translateY(-50%) rotate(45deg);z-index:2}
+@media(max-width:820px){
+  .pipe{grid-template-columns:1fr}
+  .pipe a{border-top:1px solid var(--line);border-left:6px solid var(--c);margin:-1px 0 0 0!important;border-radius:0!important}
+  .pipe li:first-child a{border-radius:12px 12px 0 0!important}
+  .pipe li:last-child a{border-radius:0 0 12px 12px!important}
+  .pipe li:not(:last-child) a::after{display:none}
+}
+.c1{--c:var(--s1)}.c2{--c:var(--s2)}.c3{--c:var(--s3)}.c4{--c:var(--s4)}.c5{--c:var(--s5)}.c6{--c:var(--s6)}
+.note{margin-top:14px;font-size:.88rem;color:var(--muted)}
+/* cases */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.tab{border:1px solid var(--line);background:var(--surface);color:var(--text);padding:10px 14px;border-radius:10px;font:inherit;cursor:pointer;font-weight:600}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.case[hidden]{display:none}
+.case-head{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;margin-bottom:14px}
+.tag{font-size:.78rem;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--muted);background:var(--surface)}
+.stages{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(max-width:820px){.stages{grid-template-columns:1fr}}
+.stage{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow)}
+.stage.wide{grid-column:1/-1}
+.stage h4{margin:0 0 6px;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--c)}
+.stage p{margin:.2em 0}
+.stage ul{margin:.3em 0;padding-left:1.1em}
+.diagram{aspect-ratio:16/6;min-height:120px;border:1px dashed var(--line);border-radius:8px;background:var(--surface2);display:grid;place-items:center;color:var(--muted);font-size:.88rem;text-align:center;padding:10px}
+pre{background:var(--code);color:var(--code-ink);border-radius:8px;padding:12px;overflow:auto;font-size:.82rem;line-height:1.5;margin:.5em 0}
+.result{background:var(--accent-soft)}
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:900px){.skills{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.skills{grid-template-columns:1fr}}
+.skill{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:14px 16px}
+.skill ul{margin:.3em 0 0;padding-left:1.1em;color:var(--text)}
+.skill li{margin:.15em 0}
+.skill a{font-size:.85rem}
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:820px){.contact{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow)}
+.links{list-style:none;margin:0;padding:0}
+.links li{padding:8px 0;border-bottom:1px solid var(--line)}
+.links li:last-child{border:0}
+details.dec{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:6px 20px}
+details.dec summary{cursor:pointer;font-weight:700;padding:12px 0}
+.dec li{margin:.6em 0}
+/* slogan decision cards */
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:10px 0 14px}
+.opt{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.9rem}
+.opt h4{margin:0 0 4px;font-size:.95rem}
+.opt q{display:block;font-style:italic;margin:0 0 6px;quotes:none}
+.opt p{margin:.25em 0}
+.imp{background:var(--accent-soft);border-radius:12px;padding:12px 16px;font-size:.92rem}
+.imp p{margin:.3em 0}
+footer{padding:22px 0 0;color:var(--muted);font-size:.9rem}
+.toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50;max-width:90vw}
+.toast.show{opacity:1}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido" data-i18n="skip">Skip to content</a>
+<div class="banner" role="note" data-i18n="banner">Mockup — not published</div>
+<div class="lang" role="group" aria-label="Language / Idioma">
+  <button type="button" id="langEn" data-lang="en" aria-pressed="true" lang="en" title="English">EN</button>
+  <button type="button" id="langEs" data-lang="es" aria-pressed="false" lang="es" title="Español">ES</button>
+</div>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#inicio">Moisés Jurado<small>moisesjurad0.github.io</small></a>
+    <nav id="nav" data-i18n-aria="nav.aria" aria-label="Main">
+      <ul>
+        <li><a href="#recorrido" data-i18n="nav.rec">Journey</a></li>
+        <li><a href="#casos" data-i18n="nav.cas">Cases</a></li>
+        <li><a href="#habilidades" data-i18n="nav.hab">Skills</a></li>
+        <li><a href="#contacto" data-i18n="nav.con">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="icon-btn" id="themeBtn" type="button" data-i18n="theme" data-i18n-aria="theme.aria" aria-label="Switch between light and dark theme">Theme</button>
+    <button class="icon-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" data-i18n="menu" data-i18n-aria="menu.aria" aria-label="Open menu">Menu</button>
+  </div>
+</header>
+
+<main id="contenido" tabindex="-1">
+
+<!-- HERO -->
+<section id="inicio" class="slide hero" aria-roledescription="slide">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow" data-i18n="hero.eyebrow">Senior developer and architect · Lima, Peru</p>
+      <h1 id="heroH1" aria-live="polite"></h1>
+      <div class="picker" role="group" data-i18n-aria="pick.aria" aria-label="Slogan options">
+        <span class="lbl" data-i18n="pick.label">Slogan</span>
+        <button type="button" class="chip" data-slogan="A" aria-pressed="true">A<small data-i18n="pick.current">chosen</small></button>
+        <button type="button" class="chip" data-slogan="B" aria-pressed="false">B</button>
+        <button type="button" class="chip" data-slogan="C" aria-pressed="false">C</button>
+        <button type="button" class="chip" data-slogan="D" aria-pressed="false">D</button>
+        <button type="button" class="chip" data-slogan="E" aria-pressed="false">E</button>
+      </div>
+      <p class="tone" id="sloganTone"></p>
+      <p class="lead" data-i18n="hero.lead">Idea → architecture → code → infrastructure → deployment → operation. I define the architecture, write the code, describe it as infrastructure, deploy it and keep it running. Every stage has evidence below.</p>
+      <div class="cta">
+        <a class="btn" href="#recorrido" data-i18n="hero.cta1">See the full journey</a>
+        <a class="btn ghost" href="#casos" data-i18n="hero.cta2">Go to the cases</a>
+        <a class="btn ghost" href="#contacto" data-i18n="hero.cta3">Contact</a>
+      </div>
+      <p class="hint" data-i18n-html="hero.hint">This page moves to the right: mouse wheel, <kbd>←</kbd> <kbd>→</kbd>, the dots below, or swipe.</p>
+    </div>
+    <div class="avatar" role="img" data-i18n-aria="hero.avatarAria" aria-label="Placeholder for the photo"><span data-i18n-html="hero.avatar">Photo / avatar<br><span class="ph">[photo]</span></span></div>
+  </div>
+</section>
+
+<!-- PIPELINE -->
+<section id="recorrido" class="slide" aria-roledescription="slide">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="rec.eyebrow">The journey</p>
+    <h2 data-i18n="rec.h">Six stages, one person responsible for all of them.</h2>
+    <p class="sub" data-i18n="rec.sub">Each stage links to a case where you can see it working. A request does not need to be handed between teams to reach production.</p>
+    <ol class="pipe" data-i18n-aria="rec.aria" aria-label="End-to-end pipeline">
+      <li class="c1"><a href="#caso-arq"><span class="n">1</span><b data-i18n="p1.n">Idea</b><span class="d" data-i18n="p1.d">Understand the problem and bound the scope.</span><span class="ev" data-i18n="p1.e">Evidence → Problem</span></a></li>
+      <li class="c2"><a href="#caso-arq"><span class="n">2</span><b data-i18n="p2.n">Architecture</b><span class="d" data-i18n="p2.d">Clean and hexagonal architecture, dependency rules.</span><span class="ev" data-i18n="p2.e">Evidence → Architecture</span></a></li>
+      <li class="c3"><a href="#caso-panoptic"><span class="n">3</span><b data-i18n="p3.n">Code</b><span class="d" data-i18n="p3.d">Python, FastAPI, Angular; with tests.</span><span class="ev" data-i18n="p3.e">Evidence → Code and tests</span></a></li>
+      <li class="c4"><a href="#caso-scraper"><span class="n">4</span><b data-i18n="p4.n">Infrastructure</b><span class="d" data-i18n="p4.d">Terraform and containers, versioned.</span><span class="ev" data-i18n="p4.e">Evidence → IaC</span></a></li>
+      <li class="c5"><a href="#caso-scraper"><span class="n">5</span><b data-i18n="p5.n">Deployment</b><span class="d" data-i18n="p5.d">CI/CD on Azure DevOps and GitHub, quality analysis.</span><span class="ev" data-i18n="p5.e">Evidence → CI/CD</span></a></li>
+      <li class="c6"><a href="#caso-arq"><span class="n">6</span><b data-i18n="p6.n">Operation</b><span class="d" data-i18n="p6.d">Monitoring, controlled errors, maintenance.</span><span class="ev" data-i18n="p6.e">Evidence → Monitoring</span></a></li>
+    </ol>
+    <p class="note" data-i18n="rec.note">The links open the matching case. The tests and architecture of each case are those found in its repositories.</p>
+  </div>
+</section>
+
+<!-- CASOS -->
+<section id="casos" class="slide" aria-roledescription="slide">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="cas.eyebrow">Case studies</p>
+    <h2 data-i18n="cas.h">The same journey, applied in three projects.</h2>
+    <p class="sub" data-i18n="cas.sub">Each case follows the same seven boxes: problem, architecture, code and tests, infrastructure as code, CI/CD, monitoring and result.</p>
+
+    <div class="tabs" role="tablist" data-i18n-aria="cas.tabs" aria-label="Case studies">
+      <button class="tab" role="tab" id="t-panoptic" aria-controls="caso-panoptic" aria-selected="true" type="button">panoptic-board</button>
+      <button class="tab" role="tab" id="t-arq" aria-controls="caso-arq" aria-selected="false" type="button" data-i18n="cas.t2">Clean architecture API</button>
+      <button class="tab" role="tab" id="t-scraper" aria-controls="caso-scraper" aria-selected="false" type="button" data-i18n="cas.t3">scraper.quiz01 (serverless)</button>
+    </div>
+
+    <!-- Caso 1 -->
+    <article class="case" id="caso-panoptic" role="tabpanel" aria-labelledby="t-panoptic">
+      <div class="case-head"><h3 data-i18n="c1.h">panoptic-board — one page for whoever runs many AI agents</h3><span class="tag">MIT</span><span class="tag" data-i18n="c1.tag2">zero dependencies</span><span class="tag" data-i18n="c1.tag3">public</span></div>
+      <div class="stages">
+        <div class="stage c1"><h4 data-i18n="st1">1 · Problem</h4><p data-i18n-html="c1.p">Whoever coordinates several AI agents needs to see on a single page what each one is doing. <span class="ph">[short context / how it started]</span></p></div>
+        <div class="stage c2"><h4 data-i18n="st2">2 · Architecture</h4><div class="diagram" role="img" data-i18n-aria="c1.dAria" aria-label="Placeholder for the architecture diagram"><span data-i18n-html="c1.d">Architecture diagram <span class="ph">[diagram]</span></span></div></div>
+        <div class="stage c3"><h4 data-i18n="st3">3 · Code and tests</h4><p data-i18n="c1.code">Static HTML, no dependencies, with tests that run in CI.</p><pre data-i18n="c1.pre">[code snippet or test screenshot]</pre><p><a href="https://github.com/moisesjurad0/panoptic-board" data-i18n="c1.repo">Repository on GitHub</a></p></div>
+        <div class="stage c4"><h4 data-i18n="st4">4 · Infrastructure as code</h4><p data-i18n-html="c1.iac">No server of its own: published as a static site. <span class="ph">[confirm which IaC applies]</span></p></div>
+        <div class="stage c5"><h4 data-i18n="st5">5 · CI/CD</h4><p data-i18n-html="c1.ci">Automated tests on every change. <span class="ph">[link to the pipeline]</span></p></div>
+        <div class="stage c6"><h4 data-i18n="st6">6 · Monitoring</h4><p><span class="ph" data-i18n="c1.mon">[what is observed, or why it does not apply]</span></p></div>
+        <div class="stage wide result"><h4 data-i18n="st7">7 · Result</h4><p data-i18n-html="c1.res">Public project, MIT license, README in English and Spanish, and screenshots. <span class="ph">[metric]</span></p></div>
+      </div>
+    </article>
+
+    <!-- Caso 2 -->
+    <article class="case" id="caso-arq" role="tabpanel" aria-labelledby="t-arq" hidden>
+      <div class="case-head"><h3 data-i18n="c2.h">API with clean architecture, hexagonal and CQRS</h3><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">import-linter</span></div>
+      <div class="stages">
+        <div class="stage c1"><h4 data-i18n="st1">1 · Problem</h4><p data-i18n-html="c2.p">Separate writing from reading and keep the business free of HTTP and disk details, so adapters can change without touching the domain. <span class="ph">[system context, no confidential data]</span></p></div>
+        <div class="stage c2"><h4 data-i18n="st2">2 · Architecture</h4>
+          <div class="diagram" role="img" data-i18n-aria="c2.dAria" aria-label="Placeholder for the concentric rings diagram"><span data-i18n-html="c2.d">Rings: domain → application → interface and infrastructure<br><span class="ph">[diagram]</span></span></div>
+          <p data-i18n="c2.arch">Ports and adapters, dependency rule pointing inward, commands that return only an acknowledgement and queries with read models.</p></div>
+        <div class="stage c3"><h4 data-i18n="st3">3 · Code and tests</h4><p data-i18n="c2.code">Domain in pure Python; tests per layer and architecture tests that fail if anyone breaks the dependency rule.</p><pre data-i18n="c2.pre">[snippet: port + adapter]</pre><p><span class="ph" data-i18n="c2.repo">[link to a public sample repo]</span></p></div>
+        <div class="stage c4"><h4 data-i18n="st4">4 · Infrastructure as code</h4><p><span class="ph" data-i18n="c2.iac">[resources deployed and with which tool]</span></p></div>
+        <div class="stage c5"><h4 data-i18n="st5">5 · CI/CD</h4><p data-i18n-html="c2.ci">6 import-linter contracts verified automatically. <span class="ph">[link to the pipeline]</span></p></div>
+        <div class="stage c6"><h4 data-i18n="st6">6 · Monitoring</h4><p data-i18n-html="c2.mon">Domain errors translated into RFC 9457 responses. <span class="ph">[what is monitored in production]</span></p></div>
+        <div class="stage wide result"><h4 data-i18n="st7">7 · Result</h4><p data-i18n-html="c2.res">An architecture that can be verified with tests, not just with a diagram. <span class="ph">[metric]</span></p></div>
+      </div>
+    </article>
+
+    <!-- Caso 3 -->
+    <article class="case" id="caso-scraper" role="tabpanel" aria-labelledby="t-scraper" hidden>
+      <div class="case-head"><h3 data-i18n="c3.h">scraper.quiz01 — serverless API with IaC and containers</h3><span class="tag">FastAPI</span><span class="tag">AWS Lambda</span><span class="tag">DynamoDB</span><span class="tag">Terraform</span><span class="tag">Docker</span></div>
+      <div class="stages">
+        <div class="stage c1"><h4 data-i18n="st1">1 · Problem</h4><p data-i18n-html="c3.p">Extract data from a page and expose it as an API. <span class="ph">[what data and for what]</span></p></div>
+        <div class="stage c2"><h4 data-i18n="st2">2 · Architecture</h4><div class="diagram" role="img" data-i18n-aria="c3.dAria" aria-label="Placeholder for the serverless diagram"><span data-i18n-html="c3.d">API → Lambda → DynamoDB <span class="ph">[diagram]</span></span></div></div>
+        <div class="stage c3"><h4 data-i18n="st3">3 · Code and tests</h4><p data-i18n-html="c3.code">FastAPI with Swagger documentation. <span class="ph">[link to the repo]</span></p><pre data-i18n="c3.pre">[code snippet]</pre></div>
+        <div class="stage c4"><h4 data-i18n="st4">4 · Infrastructure as code</h4><p data-i18n="c3.iac">Terraform for the infrastructure and images on Docker Hub (squartle/scraper.quiz01.bot-api).</p></div>
+        <div class="stage c5"><h4 data-i18n="st5">5 · CI/CD</h4><p data-i18n-html="c3.ci">Analysis on SonarCloud and automated deployment. <span class="ph">[link to the pipeline]</span></p></div>
+        <div class="stage c6"><h4 data-i18n="st6">6 · Monitoring</h4><p data-i18n-html="c3.mon"><span class="ph">[what is observed]</span> Before publishing: check that the AWS endpoints are still alive.</p></div>
+        <div class="stage wide result"><h4 data-i18n="st7">7 · Result</h4><p data-i18n-html="c3.res">Video demo and deployed API. <span class="ph">[link to the demo]</span> <span class="ph">[metric]</span></p></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- HABILIDADES -->
+<section id="habilidades" class="slide" aria-roledescription="slide">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="hab.eyebrow">Skills</p>
+    <h2 data-i18n="hab.h">Grouped by stage, not by logo.</h2>
+    <p class="sub" data-i18n="hab.sub">What matters is where in the journey each tool is useful.</p>
+    <div class="skills">
+      <div class="skill c1"><h3 data-i18n="p1.n">Idea</h3><ul><li data-i18n="k1a">Problem and scope analysis</li><li data-i18n="k1b">Documented architecture decisions</li></ul></div>
+      <div class="skill c2"><h3 data-i18n="p2.n">Architecture</h3><ul><li data-i18n="k2a">Clean and Hexagonal</li><li>DDD / CQRS</li><li data-i18n="k2c">Dependency contracts</li></ul></div>
+      <div class="skill c3"><h3 data-i18n="p3.n">Code</h3><ul><li data-i18n="k3a">Python and FastAPI</li><li>Angular</li><li data-i18n="k3c">Scrapers</li><li data-i18n="k3d">Tests and quality analysis (SonarCloud)</li></ul></div>
+      <div class="skill c4"><h3 data-i18n="p4.n">Infrastructure</h3><ul><li>Terraform / IaC</li><li data-i18n="k4b">AWS and Azure</li><li>Docker</li></ul></div>
+      <div class="skill c5"><h3 data-i18n="p5.n">Deployment</h3><ul><li data-i18n="k5a">CI/CD with Azure DevOps</li><li data-i18n-html="k5b">GitHub Actions <span class="ph">[confirm]</span></li><li data-i18n="k5c">AI agents in the delivery flow</li></ul></div>
+      <div class="skill c6"><h3 data-i18n="p6.n">Operation</h3><ul><li data-i18n-html="k6a">Monitoring <span class="ph">[tools]</span></li><li data-i18n="k6b">Error handling and traceability</li><li data-i18n="k6c">Maintenance of existing systems</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" class="slide" aria-roledescription="slide">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="con.eyebrow">Contact</p>
+    <h2 data-i18n="con.h">Let's talk about your system.</h2>
+    <div class="contact" style="margin-top:20px">
+      <div class="card">
+        <h3 data-i18n="con.write">Write to me</h3>
+        <p><a href="mailto:moises003@gmail.com">moises003@gmail.com</a></p>
+        <p class="note"><span data-i18n="con.wa">WhatsApp and Telegram:</span> <span class="ph" data-i18n="con.links">[links]</span></p>
+        <p style="margin-top:16px"><a class="btn" href="#" id="cvBtn" data-msgkey="msg.cv" data-i18n="con.cv">Download CV (PDF)</a></p>
+        <p class="note"><span data-i18n="con.cvOnline">Online CV:</span> <a href="https://moisesjurad0.github.io/online-cv">moisesjurad0.github.io/online-cv</a></p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="con.linksH">Links</h3>
+        <ul class="links">
+          <li><a href="https://github.com/moisesjurad0">GitHub — moisesjurad0</a></li>
+          <li><a href="#" data-msgkey="msg.li">LinkedIn</a> <span class="ph">[url-linkedin]</span></li>
+          <li><a href="#" data-msgkey="msg.cr">Credly</a> <span class="ph">[url-credly]</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DECISIONES -->
+<section id="decisiones" class="slide" aria-roledescription="slide">
+  <div class="wrap">
+    <details class="dec" open>
+      <summary data-i18n="dec.summary">Decisions in this mockup</summary>
+      <ul>
+        <li data-i18n-html="dec.1"></li>
+        <li data-i18n-html="dec.2"></li>
+        <li data-i18n-html="dec.3"></li>
+        <li data-i18n-html="dec.4"></li>
+        <li data-i18n-html="dec.5"></li>
+        <li data-i18n-html="dec.6"></li>
+        <li data-i18n-html="dec.7"></li>
+        <li data-i18n-html="dec.8"></li>
+      </ul>
+      <h3 data-i18n="dec.sloganH">Slogan options: what each one says and what it risks</h3>
+      <div class="opts" id="opts"></div>
+      <div class="imp" data-i18n-html="dec.imp"></div>
+    </details>
+    <footer data-i18n="foot">Working mockup · moisesjurad0.github.io · provisional content.</footer>
+  </div>
+</section>
+</main>
+
+<div class="deck" role="group" data-i18n-aria="deck.aria" aria-label="Slide navigation">
+  <div class="prog" aria-hidden="true"><i id="progFill"></i></div>
+  <button class="icon-btn" id="prev" type="button" data-i18n-aria="deck.prev" aria-label="Previous slide">←</button>
+  <ol class="dots" id="dots" data-i18n-aria="deck.slides" aria-label="Slides"></ol>
+  <p class="count" id="count" aria-live="polite"></p>
+  <button class="icon-btn" id="next" type="button" data-i18n-aria="deck.next" aria-label="Next slide">→</button>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  /* ---------- i18n dictionary ---------- */
+  var DICT={
+  en:{
+    'skip':'Skip to content','banner':'Mockup — not published',
+    'nav.aria':'Main','nav.rec':'Journey','nav.cas':'Cases','nav.hab':'Skills','nav.con':'Contact',
+    'theme':'Theme','theme.aria':'Switch between light and dark theme','menu':'Menu','menu.aria':'Open menu',
+    'sl.inicio':'Home','sl.recorrido':'Journey','sl.casos':'Cases','sl.habilidades':'Skills','sl.contacto':'Contact','sl.decisiones':'Decisions',
+    'hero.eyebrow':'Senior developer and architect · Lima, Peru',
+    'hero.lead':'Idea → architecture → code → infrastructure → deployment → operation. I define the architecture, write the code, describe it as infrastructure, deploy it and keep it running. Every stage has evidence below.',
+    'hero.cta1':'See the full journey','hero.cta2':'Go to the cases','hero.cta3':'Contact',
+    'hero.hint':'This page moves to the right: mouse wheel, <kbd>←</kbd> <kbd>→</kbd>, the dots below, or swipe.',
+    'hero.avatar':'Photo / avatar<br><span class="ph">[photo]</span>','hero.avatarAria':'Placeholder for the photo',
+    'pick.label':'Slogan','pick.current':'chosen','pick.aria':'Slogan options','pick.tone':'Tone: ',
+    's.A':'I take a system from idea to operation, end to end.',
+    's.B':'Software engineer in Lima, Peru. I design, build, deploy and run systems.',
+    's.C':'Systems that reach production and keep running.',
+    's.D':'One engineer for the whole path: architecture, code, cloud, operation.',
+    's.E':'I like the whole assembly line, from sketch to pager.',
+    'tone.A':'chosen — direct, first person','tone.B':'plain and factual','tone.C':'outcome-focused','tone.D':'understated and confident','tone.E':'playful, craft-minded',
+    'rec.eyebrow':'The journey','rec.h':'Six stages, one person responsible for all of them.',
+    'rec.sub':'Each stage links to a case where you can see it working. A request does not need to be handed between teams to reach production.',
+    'rec.aria':'End-to-end pipeline','rec.note':'The links open the matching case. The tests and architecture of each case are those found in its repositories.',
+    'p1.n':'Idea','p1.d':'Understand the problem and bound the scope.','p1.e':'Evidence → Problem',
+    'p2.n':'Architecture','p2.d':'Clean and hexagonal architecture, dependency rules.','p2.e':'Evidence → Architecture',
+    'p3.n':'Code','p3.d':'Python, FastAPI, Angular; with tests.','p3.e':'Evidence → Code and tests',
+    'p4.n':'Infrastructure','p4.d':'Terraform and containers, versioned.','p4.e':'Evidence → IaC',
+    'p5.n':'Deployment','p5.d':'CI/CD on Azure DevOps and GitHub, quality analysis.','p5.e':'Evidence → CI/CD',
+    'p6.n':'Operation','p6.d':'Monitoring, controlled errors, maintenance.','p6.e':'Evidence → Monitoring',
+    'cas.eyebrow':'Case studies','cas.h':'The same journey, applied in three projects.',
+    'cas.sub':'Each case follows the same seven boxes: problem, architecture, code and tests, infrastructure as code, CI/CD, monitoring and result.',
+    'cas.tabs':'Case studies','cas.t2':'Clean architecture API','cas.t3':'scraper.quiz01 (serverless)',
+    'st1':'1 · Problem','st2':'2 · Architecture','st3':'3 · Code and tests','st4':'4 · Infrastructure as code','st5':'5 · CI/CD','st6':'6 · Monitoring','st7':'7 · Result',
+    'c1.h':'panoptic-board — one page for whoever runs many AI agents','c1.tag2':'zero dependencies','c1.tag3':'public',
+    'c1.p':'Whoever coordinates several AI agents needs to see on a single page what each one is doing. <span class="ph">[short context / how it started]</span>',
+    'c1.dAria':'Placeholder for the architecture diagram','c1.d':'Architecture diagram <span class="ph">[diagram]</span>',
+    'c1.code':'Static HTML, no dependencies, with tests that run in CI.','c1.pre':'[code snippet or test screenshot]','c1.repo':'Repository on GitHub',
+    'c1.iac':'No server of its own: published as a static site. <span class="ph">[confirm which IaC applies]</span>',
+    'c1.ci':'Automated tests on every change. <span class="ph">[link to the pipeline]</span>',
+    'c1.mon':'[what is observed, or why it does not apply]',
+    'c1.res':'Public project, MIT license, README in English and Spanish, and screenshots. <span class="ph">[metric]</span>',
+    'c2.h':'API with clean architecture, hexagonal and CQRS',
+    'c2.p':'Separate writing from reading and keep the business free of HTTP and disk details, so adapters can change without touching the domain. <span class="ph">[system context, no confidential data]</span>',
+    'c2.dAria':'Placeholder for the concentric rings diagram','c2.d':'Rings: domain → application → interface and infrastructure<br><span class="ph">[diagram]</span>',
+    'c2.arch':'Ports and adapters, dependency rule pointing inward, commands that return only an acknowledgement and queries with read models.',
+    'c2.code':'Domain in pure Python; tests per layer and architecture tests that fail if anyone breaks the dependency rule.','c2.pre':'[snippet: port + adapter]','c2.repo':'[link to a public sample repo]',
+    'c2.iac':'[resources deployed and with which tool]',
+    'c2.ci':'6 import-linter contracts verified automatically. <span class="ph">[link to the pipeline]</span>',
+    'c2.mon':'Domain errors translated into RFC 9457 responses. <span class="ph">[what is monitored in production]</span>',
+    'c2.res':'An architecture that can be verified with tests, not just with a diagram. <span class="ph">[metric]</span>',
+    'c3.h':'scraper.quiz01 — serverless API with IaC and containers',
+    'c3.p':'Extract data from a page and expose it as an API. <span class="ph">[what data and for what]</span>',
+    'c3.dAria':'Placeholder for the serverless diagram','c3.d':'API → Lambda → DynamoDB <span class="ph">[diagram]</span>',
+    'c3.code':'FastAPI with Swagger documentation. <span class="ph">[link to the repo]</span>','c3.pre':'[code snippet]',
+    'c3.iac':'Terraform for the infrastructure and images on Docker Hub (squartle/scraper.quiz01.bot-api).',
+    'c3.ci':'Analysis on SonarCloud and automated deployment. <span class="ph">[link to the pipeline]</span>',
+    'c3.mon':'<span class="ph">[what is observed]</span> Before publishing: check that the AWS endpoints are still alive.',
+    'c3.res':'Video demo and deployed API. <span class="ph">[link to the demo]</span> <span class="ph">[metric]</span>',
+    'hab.eyebrow':'Skills','hab.h':'Grouped by stage, not by logo.','hab.sub':'What matters is where in the journey each tool is useful.',
+    'k1a':'Problem and scope analysis','k1b':'Documented architecture decisions',
+    'k2a':'Clean and Hexagonal','k2c':'Dependency contracts',
+    'k3a':'Python and FastAPI','k3c':'Scrapers','k3d':'Tests and quality analysis (SonarCloud)',
+    'k4b':'AWS and Azure',
+    'k5a':'CI/CD with Azure DevOps','k5b':'GitHub Actions <span class="ph">[confirm]</span>','k5c':'AI agents in the delivery flow',
+    'k6a':'Monitoring <span class="ph">[tools]</span>','k6b':'Error handling and traceability','k6c':'Maintenance of existing systems',
+    'con.eyebrow':'Contact','con.h':"Let's talk about your system.",'con.write':'Write to me',
+    'con.wa':'WhatsApp and Telegram:','con.links':'[links]','con.cv':'Download CV (PDF)','con.cvOnline':'Online CV:','con.linksH':'Links',
+    'msg.cv':'The CV PDF will be linked here. [url del CV en PDF]','msg.li':'The LinkedIn URL is missing. [url-linkedin]','msg.cr':'The Credly URL is missing. [url-credly]','msg.def':'Link pending.',
+    'dec.summary':'Decisions in this mockup',
+    'dec.1':'<strong>Hero with one promise, and the six-stage journey on the next slide.</strong> The goal is that in 5 seconds it is clear that I cover the whole path, not just one part.',
+    'dec.2':'<strong>Horizontal navigation, one slide per section.</strong> The page advances to the right like a presentation: each wheel gesture, arrow key or swipe changes slide, and progress (dots, number and title) is always visible. If a slide is taller than the screen, it scrolls down inside itself before moving on. The URL changes with each slide, so links land in the right place.',
+    'dec.3':'<strong>The stage is called «Architecture».</strong> It refers to the architecture of the system and the software (layers, ports, dependency rules), and the same name is used in the journey, the cases and the skills.',
+    'dec.4':'<strong>The journey strip links to evidence.</strong> A claim without proof is a slogan; each stage leads to a concrete case.',
+    'dec.5':'<strong>Cases with the same seven boxes.</strong> Following the same sequence allows comparison and shows the method repeats; it was not luck.',
+    'dec.6':'<strong>Skills by stage.</strong> A wall of logos does not say what you can do with them; grouping by stage reinforces the end-to-end message.',
+    'dec.7':'<strong>Gaps are marked as [placeholder].</strong> No employers, figures or clients were invented; what is missing gets filled in with real data.',
+    'dec.8':'<strong>English by default, Spanish optional.</strong> The page always opens in English, with no browser-language detection, until someone switches it. The EN | ES toggle is visible on every slide; the choice is remembered, and <code>?lang=es</code> opens it directly in Spanish.',
+    'dec.sloganH':'Slogan options: what each one says and what it risks',
+    'o.A.m':'Message: I own the whole path myself.','o.A.r':'Risk: a wide claim. Readers may expect depth at every stage, so the cases must back it up.',
+    'o.B.m':'Message: plain facts — who, where, what.','o.B.r':'Risk: safe but forgettable; it does not say how you differ.',
+    'o.C.m':'Message: I care about what happens after delivery.','o.C.r':'Risk: promises results you must document; «keep running» needs monitoring evidence.',
+    'o.D.m':'Message: calm and confident; one person covers the path.','o.D.r':'Risk: can read as cold, and some teams may hear «single point of failure».',
+    'o.E.m':'Message: personable, enjoys the craft, memorable.','o.E.r':'Risk: humor can miss with formal readers; «pager» implies on-call experience, so confirm it is true.',
+    'dec.imp':'<p><strong>Is it impostor syndrome?</strong> Possibly a little, and it is a very common voice. But look at what the original says: it states facts you can back up, and the three cases are the proof.</p><p><strong>The test:</strong> could you defend each word in an interview? If yes, keeping A is perfectly fine. If one word makes you flinch, pick the option whose every word you can defend. Not liking the tone is a valid reason too; it does not have to be about doubt.</p>',
+    'foot':'Working mockup · moisesjurad0.github.io · provisional content.',
+    'deck.aria':'Slide navigation','deck.prev':'Previous slide','deck.next':'Next slide','deck.slides':'Slides','deck.go':'Go to slide ',
+    'meta.title':'Moisés Jurado — from idea to operation (i18n mockup)',
+    'meta.desc':'Moisés Jurado: senior developer and architect in Peru. I cover the whole path: idea, architecture, code, infrastructure, deployment and operation.'
+  },
+  es:{
+    'skip':'Saltar al contenido','banner':'Maqueta — no publicada',
+    'nav.aria':'Principal','nav.rec':'Recorrido','nav.cas':'Casos','nav.hab':'Habilidades','nav.con':'Contacto',
+    'theme':'Tema','theme.aria':'Cambiar entre tema claro y oscuro','menu':'Menú','menu.aria':'Abrir menú',
+    'sl.inicio':'Inicio','sl.recorrido':'Recorrido','sl.casos':'Casos','sl.habilidades':'Habilidades','sl.contacto':'Contacto','sl.decisiones':'Decisiones',
+    'hero.eyebrow':'Desarrollador y arquitecto senior · Lima, Perú',
+    'hero.lead':'Idea → arquitectura → código → infraestructura → despliegue → operación. Defino su arquitectura, lo programo, lo describo como infraestructura, lo despliego y lo mantengo funcionando. Cada etapa tiene evidencia abajo.',
+    'hero.cta1':'Ver el recorrido completo','hero.cta2':'Ir a los casos','hero.cta3':'Contacto',
+    'hero.hint':'Esta página avanza hacia la derecha: rueda del ratón, <kbd>←</kbd> <kbd>→</kbd>, los puntos de abajo o desliza con el dedo.',
+    'hero.avatar':'Foto / avatar<br><span class="ph">[foto]</span>','hero.avatarAria':'Espacio reservado para la foto',
+    'pick.label':'Eslogan','pick.current':'elegido','pick.aria':'Opciones de eslogan','pick.tone':'Tono: ',
+    's.A':'Llevo un sistema de la idea a la operación, de punta a punta.',
+    's.B':'Ingeniero de software en Lima, Perú. Diseño, programo, despliego y opero sistemas.',
+    's.C':'Sistemas que llegan a producción y se mantienen funcionando.',
+    's.D':'Un solo ingeniero para todo el camino: arquitectura, código, nube, operación.',
+    's.E':'Me gusta toda la línea de montaje, del boceto a la guardia.',
+    'tone.A':'elegido — directo, en primera persona','tone.B':'sencillo y factual','tone.C':'centrado en resultados','tone.D':'sobrio y seguro','tone.E':'juguetón, de oficio',
+    'rec.eyebrow':'El recorrido','rec.h':'Seis etapas, una sola persona responsable de ellas.',
+    'rec.sub':'Cada etapa enlaza a un caso donde se ve funcionando. No hace falta pasar la solicitud entre equipos para que algo llegue a producción.',
+    'rec.aria':'Pipeline de punta a punta','rec.note':'Los enlaces abren el caso correspondiente. Las pruebas y la arquitectura de cada caso son las que figuran en sus repositorios.',
+    'p1.n':'Idea','p1.d':'Entender el problema y acotar el alcance.','p1.e':'Evidencia → Problema',
+    'p2.n':'Arquitectura','p2.d':'Arquitectura limpia y hexagonal, reglas de dependencia.','p2.e':'Evidencia → Arquitectura',
+    'p3.n':'Código','p3.d':'Python, FastAPI, Angular; con pruebas.','p3.e':'Evidencia → Código y pruebas',
+    'p4.n':'Infraestructura','p4.d':'Terraform y contenedores, versionados.','p4.e':'Evidencia → IaC',
+    'p5.n':'Despliegue','p5.d':'CI/CD en Azure DevOps y GitHub, análisis de calidad.','p5.e':'Evidencia → CI/CD',
+    'p6.n':'Operación','p6.d':'Monitoreo, errores controlados, mantenimiento.','p6.e':'Evidencia → Monitoreo',
+    'cas.eyebrow':'Casos de estudio','cas.h':'El mismo recorrido, aplicado en tres proyectos.',
+    'cas.sub':'Cada caso sigue las mismas siete casillas: problema, arquitectura, código y pruebas, infraestructura como código, CI/CD, monitoreo y resultado.',
+    'cas.tabs':'Casos de estudio','cas.t2':'API con arquitectura limpia','cas.t3':'scraper.quiz01 (serverless)',
+    'st1':'1 · Problema','st2':'2 · Arquitectura','st3':'3 · Código y pruebas','st4':'4 · Infraestructura como código','st5':'5 · CI/CD','st6':'6 · Monitoreo','st7':'7 · Resultado',
+    'c1.h':'panoptic-board — una página para quien dirige muchos agentes de IA','c1.tag2':'cero dependencias','c1.tag3':'público',
+    'c1.p':'Quien coordina varios agentes de IA necesita ver en una sola página qué hace cada uno. <span class="ph">[contexto breve / cómo nació]</span>',
+    'c1.dAria':'Espacio reservado para el diagrama de arquitectura','c1.d':'Diagrama de arquitectura <span class="ph">[diagrama]</span>',
+    'c1.code':'HTML estático, sin dependencias, con pruebas que corren en CI.','c1.pre':'[fragmento de código o captura de pruebas]','c1.repo':'Repositorio en GitHub',
+    'c1.iac':'Sin servidor propio: se publica como sitio estático. <span class="ph">[confirmar qué IaC aplica]</span>',
+    'c1.ci':'Pruebas automáticas en cada cambio. <span class="ph">[enlace al pipeline]</span>',
+    'c1.mon':'[qué se observa o por qué no aplica]',
+    'c1.res':'Proyecto público, con licencia MIT, README en inglés y español, y capturas. <span class="ph">[métrica]</span>',
+    'c2.h':'API con arquitectura limpia, hexagonal y CQRS',
+    'c2.p':'Separar escribir de leer y mantener el negocio libre de detalles de HTTP y de disco, para poder cambiar adaptadores sin tocar el dominio. <span class="ph">[contexto del sistema, sin datos confidenciales]</span>',
+    'c2.dAria':'Espacio reservado para el diagrama de anillos concéntricos','c2.d':'Anillos: dominio → aplicación → interfaz e infraestructura<br><span class="ph">[diagrama]</span>',
+    'c2.arch':'Puertos y adaptadores, regla de dependencia hacia adentro, comandos que devuelven solo una confirmación y consultas con modelos de lectura.',
+    'c2.code':'Dominio en Python puro; pruebas por capa y pruebas de arquitectura que fallan si alguien rompe la regla de dependencia.','c2.pre':'[fragmento: puerto + adaptador]','c2.repo':'[enlace a repo público de muestra]',
+    'c2.iac':'[recursos que se despliegan y con qué herramienta]',
+    'c2.ci':'6 contratos de import-linter verificados automáticamente. <span class="ph">[enlace al pipeline]</span>',
+    'c2.mon':'Errores de dominio traducidos a respuestas RFC 9457. <span class="ph">[qué se monitorea en producción]</span>',
+    'c2.res':'Una arquitectura que se puede verificar con pruebas, no solo con un diagrama. <span class="ph">[métrica]</span>',
+    'c3.h':'scraper.quiz01 — API serverless con IaC y contenedores',
+    'c3.p':'Extraer datos de una página y exponerlos como API. <span class="ph">[qué datos y para qué]</span>',
+    'c3.dAria':'Espacio reservado para el diagrama serverless','c3.d':'API → Lambda → DynamoDB <span class="ph">[diagrama]</span>',
+    'c3.code':'FastAPI con documentación Swagger. <span class="ph">[enlace al repo]</span>','c3.pre':'[fragmento de código]',
+    'c3.iac':'Terraform para la infraestructura e imágenes en Docker Hub (squartle/scraper.quiz01.bot-api).',
+    'c3.ci':'Análisis en SonarCloud y despliegue automatizado. <span class="ph">[enlace al pipeline]</span>',
+    'c3.mon':'<span class="ph">[qué se observa]</span> Antes de publicar: comprobar que los endpoints de AWS siguen vivos.',
+    'c3.res':'Demo en video y API desplegada. <span class="ph">[enlace a la demo]</span> <span class="ph">[métrica]</span>',
+    'hab.eyebrow':'Habilidades','hab.h':'Agrupadas por etapa, no por logotipo.','hab.sub':'Lo que importa es en qué parte del recorrido sirve cada herramienta.',
+    'k1a':'Análisis del problema y alcance','k1b':'Decisiones de arquitectura documentadas',
+    'k2a':'Clean y Hexagonal','k2c':'Contratos de dependencia',
+    'k3a':'Python y FastAPI','k3c':'Scrapers','k3d':'Pruebas y análisis de calidad (SonarCloud)',
+    'k4b':'AWS y Azure',
+    'k5a':'CI/CD con Azure DevOps','k5b':'GitHub Actions <span class="ph">[confirmar]</span>','k5c':'Agentes de IA en el flujo de entrega',
+    'k6a':'Monitoreo <span class="ph">[herramientas]</span>','k6b':'Manejo de errores y trazabilidad','k6c':'Mantenimiento de sistemas existentes',
+    'con.eyebrow':'Contacto','con.h':'Hablemos de tu sistema.','con.write':'Escríbeme',
+    'con.wa':'WhatsApp y Telegram:','con.links':'[enlaces]','con.cv':'Descargar CV (PDF)','con.cvOnline':'CV en línea:','con.linksH':'Enlaces',
+    'msg.cv':'Aquí enlazará el PDF del CV. [url del CV en PDF]','msg.li':'Falta la URL de LinkedIn. [url-linkedin]','msg.cr':'Falta la URL de Credly. [url-credly]','msg.def':'Enlace pendiente.',
+    'dec.summary':'Decisiones de esta maqueta',
+    'dec.1':'<strong>Hero con una promesa y el recorrido de seis etapas en la diapositiva siguiente.</strong> El objetivo es que en 5 segundos se entienda que hago el recorrido completo, no solo una parte.',
+    'dec.2':'<strong>Navegación horizontal, una diapositiva por sección.</strong> La página avanza hacia la derecha como una presentación: cada gesto de la rueda, flecha o deslizamiento cambia de diapositiva, y el progreso (puntos, número y título) siempre está a la vista. Si una diapositiva es más alta que la pantalla, se desplaza hacia abajo dentro de ella antes de pasar a la siguiente. La URL cambia con cada diapositiva, así que los enlaces caen en el lugar correcto.',
+    'dec.3':'<strong>La etapa se llama «Arquitectura».</strong> Se refiere a la arquitectura del sistema y del software (capas, puertos, reglas de dependencia), y se usa el mismo nombre en el recorrido, los casos y las habilidades.',
+    'dec.4':'<strong>La franja del recorrido enlaza a evidencia.</strong> Una afirmación sin prueba es un eslogan; cada etapa lleva a un caso concreto.',
+    'dec.5':'<strong>Casos con las mismas siete casillas.</strong> Que todos sigan la misma secuencia permite comparar y muestra que el método se repite, no que fue casualidad.',
+    'dec.6':'<strong>Habilidades por etapa.</strong> Una pared de logotipos no dice qué sabes hacer con ellos; agrupar por etapa refuerza el mensaje de punta a punta.',
+    'dec.7':'<strong>Los vacíos están marcados como [placeholder].</strong> No se inventaron empleadores, cifras ni clientes; lo que falta se rellena con datos reales.',
+    'dec.8':'<strong>Inglés por defecto, español opcional.</strong> La página siempre abre en inglés, sin detectar el idioma del navegador, hasta que alguien lo cambie. El selector EN | ES está visible en todas las diapositivas; la elección se recuerda y <code>?lang=es</code> la abre directamente en español.',
+    'dec.sloganH':'Opciones de eslogan: qué dice cada una y qué arriesga',
+    'o.A.m':'Mensaje: yo me hago cargo de todo el camino.','o.A.r':'Riesgo: afirmación amplia. Quien lee puede esperar profundidad en cada etapa, así que los casos deben respaldarla.',
+    'o.B.m':'Mensaje: datos claros — quién, dónde, qué.','o.B.r':'Riesgo: segura pero olvidable; no dice en qué te diferencias.',
+    'o.C.m':'Mensaje: me importa lo que pasa después de entregar.','o.C.r':'Riesgo: promete resultados que hay que documentar; «se mantienen funcionando» pide evidencia de monitoreo.',
+    'o.D.m':'Mensaje: sobrio y seguro; una persona cubre el camino.','o.D.r':'Riesgo: puede sonar frío, y algunos equipos oirán «punto único de falla».',
+    'o.E.m':'Mensaje: cercano, disfruta el oficio, memorable.','o.E.r':'Riesgo: el humor puede no caer bien en lectores formales; «guardia» implica experiencia on-call, confirma que es cierto.',
+    'dec.imp':'<p><strong>¿Es síndrome del impostor?</strong> Quizá un poco, y es una voz muy común. Pero mira lo que dice el original: afirma hechos que puedes respaldar, y los tres casos son la prueba.</p><p><strong>La prueba:</strong> ¿podrías defender cada palabra en una entrevista? Si sí, quedarte con A es totalmente válido. Si alguna palabra te hace dudar, elige la opción cuyas palabras puedes defender todas. Que no te guste el tono también es una razón válida; no tiene que ser duda.</p>',
+    'foot':'Maqueta de trabajo · moisesjurad0.github.io · contenido provisional.',
+    'deck.aria':'Navegación entre diapositivas','deck.prev':'Diapositiva anterior','deck.next':'Diapositiva siguiente','deck.slides':'Diapositivas','deck.go':'Ir a la diapositiva ',
+    'meta.title':'Moisés Jurado — de la idea a la operación (maqueta i18n)',
+    'meta.desc':'Moisés Jurado: desarrollador y arquitecto senior en Perú. Hago el recorrido completo: idea, arquitectura, código, infraestructura, despliegue y operación.'
+  }};
+  var LANGS=['en','es'],SL=['A','B','C','D','E'];
+  var lang='en',slogan='A';
+  function T(k){var d=DICT[lang];return (d&&d[k]!==undefined)?d[k]:(DICT.en[k]!==undefined?DICT.en[k]:k)}
+  function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
+
+  /* ---------- theme + menu ---------- */
+  var root=document.documentElement,btn=document.getElementById('themeBtn');root.classList.add('js');
+  var saved=load('theme');
+  if(saved)root.setAttribute('data-theme',saved);
+  btn.addEventListener('click',function(){
+    var dark=root.getAttribute('data-theme')==='dark'||(!root.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme:dark)').matches);
+    var next=dark?'light':'dark';root.setAttribute('data-theme',next);store('theme',next);
+  });
+  var menu=document.getElementById('menuBtn'),nav=document.getElementById('nav');
+  menu.addEventListener('click',function(){var o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
+  nav.addEventListener('click',function(e){if(e.target.tagName==='A'){nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}});
+
+  /* ---------- tabs (cases) ---------- */
+  var tabs=[].slice.call(document.querySelectorAll('.tab'));
+  var caseHash=null;
+  function show(id){
+    tabs.forEach(function(t){var on=t.getAttribute('aria-controls')===id;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden=!on});
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){var id=t.getAttribute('aria-controls');show(id);caseHash=id;setHash(id)});
+    t.addEventListener('keydown',function(e){
+      var j=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:-1;
+      if(j<0)return;e.preventDefault();var n=tabs[(j+tabs.length)%tabs.length];n.focus();n.click();
+    });
+  });
+  show('caso-panoptic');
+
+  /* ---------- deck: horizontal slides ---------- */
+  var main=document.getElementById('contenido');
+  var slides=[].slice.call(main.querySelectorAll(':scope > section'));
+  var ids=slides.map(function(s){return s.id});
+  var casosIdx=ids.indexOf('casos');
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)');
+  var dotsEl=document.getElementById('dots'),countEl=document.getElementById('count'),fill=document.getElementById('progFill');
+  var prev=document.getElementById('prev'),next=document.getElementById('next');
+  var idx=0,dots=[];
+  function title(i){return T('sl.'+ids[i])}
+  slides.forEach(function(s,i){
+    var li=document.createElement('li'),b=document.createElement('button');
+    b.type='button';b.className='dot';b.innerHTML='<i></i>';
+    b.addEventListener('click',function(){goTo(i)});
+    li.appendChild(b);dotsEl.appendChild(li);dots.push(b);
+  });
+  function setHash(h){try{history.replaceState(null,'','#'+h)}catch(e){}}
+  function goTo(i,instant){
+    i=Math.max(0,Math.min(slides.length-1,i));
+    main.scrollTo({left:slides[i].offsetLeft,top:0,behavior:(instant||reduce.matches)?'auto':'smooth'});
+  }
+  function labels(){
+    slides.forEach(function(s,i){s.setAttribute('aria-label',title(i))});
+    dots.forEach(function(b,i){b.title=title(i);b.setAttribute('aria-label',T('deck.go')+(i+1)+': '+title(i))});
+  }
+  function update(i,keepHash){
+    idx=i;
+    slides.forEach(function(s,k){s.classList.toggle('on',k===i)});
+    dots.forEach(function(d,k){if(k===i)d.setAttribute('aria-current','true');else d.removeAttribute('aria-current')});
+    fill.style.width=((i+1)/slides.length*100)+'%';
+    countEl.innerHTML='<b>'+(i+1)+' / '+slides.length+'</b><span class="t"> · '+title(i)+'</span>';
+    prev.disabled=i===0;next.disabled=i===slides.length-1;
+    if(i!==casosIdx)caseHash=null;
+    if(!keepHash)setHash(i===casosIdx&&caseHash?caseHash:ids[i]);
+  }
+  var raf=0;
+  main.addEventListener('scroll',function(){
+    if(raf)return;
+    raf=requestAnimationFrame(function(){raf=0;
+      var i=Math.round(main.scrollLeft/main.clientWidth);
+      if(i!==idx&&i>=0&&i<slides.length)update(i);
+    });
+  },{passive:true});
+  window.addEventListener('resize',function(){goTo(idx,true)});
+  prev.addEventListener('click',function(){goTo(idx-1)});
+  next.addEventListener('click',function(){goTo(idx+1)});
+
+  function navTo(id,instant){
+    var si=ids.indexOf(id);
+    if(si<0){
+      var el=id&&document.getElementById(id);
+      if(el&&el.classList.contains('case')){show(id);caseHash=id;si=casosIdx;slides[si].scrollTop=0}
+      else return false;
+    }else if(id!=='casos'){caseHash=null}
+    goTo(si,instant);setHash(id);return true;
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="#"]');
+    if(!a)return;var id=a.getAttribute('href').slice(1);
+    if(id==='contenido'){e.preventDefault();main.focus();return}
+    if(id&&navTo(id))e.preventDefault();
+  });
+  window.addEventListener('hashchange',function(){navTo(location.hash.slice(1))});
+
+  var lock=false,lastW=0,innerUntil=0;
+  function release(){setTimeout(function(){if(performance.now()-lastW>140)lock=false;else release()},620)}
+  main.addEventListener('wheel',function(e){
+    if(e.ctrlKey||e.deltaY===0||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+    var now=performance.now(),dir=e.deltaY>0?1:-1,s=slides[idx];
+    var canInner=dir>0?(s.scrollTop+s.clientHeight<s.scrollHeight-1):(s.scrollTop>0);
+    if(canInner){innerUntil=now+260;return}
+    e.preventDefault();
+    if(now<innerUntil){innerUntil=now+260;return}
+    lastW=now;
+    if(lock)return;
+    lock=true;goTo(idx+dir);release();
+  },{passive:false});
+
+  document.addEventListener('keydown',function(e){
+    if(e.altKey||e.ctrlKey||e.metaKey||e.defaultPrevented)return;
+    var t=e.target;
+    if(t&&t.closest&&t.closest('[role="tab"],input,textarea,select,[contenteditable]'))return;
+    var k=e.key,to=null;
+    if(k==='ArrowRight'||k==='PageDown')to=idx+1;
+    else if(k==='ArrowLeft'||k==='PageUp')to=idx-1;
+    else if(k==='Home')to=0;
+    else if(k==='End')to=slides.length-1;
+    else return;
+    e.preventDefault();goTo(to);
+  });
+
+  /* ---------- slogan picker ---------- */
+  var h1=document.getElementById('heroH1'),toneEl=document.getElementById('sloganTone');
+  var chips=[].slice.call(document.querySelectorAll('.chip'));
+  function renderSlogan(){
+    h1.textContent=T('s.'+slogan);
+    toneEl.textContent=T('pick.tone')+T('tone.'+slogan);
+    chips.forEach(function(c){c.setAttribute('aria-pressed',c.getAttribute('data-slogan')===slogan?'true':'false')});
+  }
+  chips.forEach(function(c){c.addEventListener('click',function(){slogan=c.getAttribute('data-slogan');store('slogan',slogan);renderSlogan()})});
+  // decision cards (one per option)
+  function renderOpts(){
+    var h='';
+    SL.forEach(function(k){
+      h+='<div class="opt"><h4>'+k+(k==='A'?' · '+T('pick.current'):'')+'</h4><q>«'+T('s.'+k)+'»</q><p>'+T('o.'+k+'.m')+'</p><p>'+T('o.'+k+'.r')+'</p></div>';
+    });
+    document.getElementById('opts').innerHTML=h;
+  }
+
+  /* ---------- apply language ---------- */
+  var langBtns=[].slice.call(document.querySelectorAll('.lang button'));
+  var toast=document.getElementById('toast'),tm;
+  function applyLang(l,persist){
+    if(LANGS.indexOf(l)<0)l='en';
+    lang=l;root.setAttribute('lang',l);
+    if(persist){
+      store('lang',l);
+      try{var u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(null,'',u.toString())}catch(e){}
+    }
+    [].forEach.call(document.querySelectorAll('[data-i18n]'),function(el){el.textContent=T(el.getAttribute('data-i18n'))});
+    [].forEach.call(document.querySelectorAll('[data-i18n-html]'),function(el){el.innerHTML=T(el.getAttribute('data-i18n-html'))});
+    [].forEach.call(document.querySelectorAll('[data-i18n-aria]'),function(el){el.setAttribute('aria-label',T(el.getAttribute('data-i18n-aria')))});
+    document.title=T('meta.title');
+    document.getElementById('metaDesc').setAttribute('content',T('meta.desc'));
+    langBtns.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-lang')===l?'true':'false')});
+    renderSlogan();renderOpts();labels();update(idx,true);
+    if(toast.classList.contains('show')){toast.classList.remove('show')}
+  }
+  langBtns.forEach(function(b){b.addEventListener('click',function(){applyLang(b.getAttribute('data-lang'),true)})});
+
+  /* ---------- initial state: English unless ?lang= or a saved choice (never browser detection) ---------- */
+  var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+  var initial=(q&&LANGS.indexOf(q)>=0)?q:(LANGS.indexOf(load('lang'))>=0?load('lang'):'en');
+  var ss=load('slogan');if(ss&&SL.indexOf(ss)>=0)slogan=ss;
+  applyLang(initial,!!(q&&LANGS.indexOf(q)>=0));
+  var h0=location.hash.slice(1);
+  if(!(h0&&navTo(h0,true)))setHash(ids[0]);
+
+  /* placeholder links */
+  document.querySelectorAll('a[href="#"]').forEach(function(a){
+    a.addEventListener('click',function(e){e.preventDefault();toast.textContent=T(a.getAttribute('data-msgkey')||'msg.def');toast.classList.add('show');clearTimeout(tm);tm=setTimeout(function(){toast.classList.remove('show')},3200)});
+  });
+})();
+</script>
+</body>
+</html>
