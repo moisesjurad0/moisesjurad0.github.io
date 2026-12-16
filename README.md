@@ -2,8 +2,8 @@
 
 # moisesjurad0.github.io
 
-**From idea to operation, end to end.**
-The personal portfolio of Moisés Jurado: senior developer and architect, Lima, Peru.
+**Moisés Jurado — Python Engineer | Backend | DevOps**
+Personal portfolio: public projects, skills and contact.
 
 [![Live site](https://img.shields.io/badge/live-moisesjurad0.github.io-0b57a4.svg)](https://moisesjurad0.github.io)
 [![Static HTML](https://img.shields.io/badge/stack-static%20HTML-brightgreen.svg)](index.html)
@@ -12,19 +12,16 @@ The personal portfolio of Moisés Jurado: senior developer and architect, Lima, 
 
 English | [Español](#español)
 
-<a href="docs/screenshot-home.png"><img src="docs/screenshot-home.png" alt="Home slide of the portfolio: the headline «I take a system from idea to operation, end to end», a slogan picker and the navigation deck" width="100%"></a>
+<a href="docs/screenshot-home.png"><img src="docs/screenshot-home.png" alt="Home slide of the portfolio: the headline «I take a system from idea to operation, end to end», a short introduction and the navigation deck" width="100%"></a>
 
 </div>
 
 ---
 
-## Why
+## What it is
 
-A portfolio should show the whole path, not a list of logos: idea, architecture, code, infrastructure,
-deployment, operation. This site is built as a horizontal deck where every stage has its own evidence,
-and it is a **single HTML file** you can read, fork and host anywhere.
-
-## What you get
+A horizontal deck with four slides: home, projects, skills and contact. It is a **single HTML file**
+(plus one photo) that you can read, fork and host anywhere.
 
 | | |
 |---|---|
@@ -47,25 +44,20 @@ Or just double-click `index.html`.
 ## Deploy
 
 GitHub Pages serves the repository root from `main`. The empty `.nojekyll` file tells Pages to skip
-Jekyll and publish the file as is.
+Jekyll and publish the files as they are.
 
 ## Related
 
-- [online-cv](https://github.com/moisesjurad0/online-cv): my résumé, kept alive at
-  [moisesjurad0.github.io/online-cv](https://moisesjurad0.github.io/online-cv).
+- [online-cv](https://github.com/moisesjurad0/online-cv): my résumé, at
+  [moisesjurad0.github.io/online-cv](https://moisesjurad0.github.io/online-cv/).
 - [design-and-ship](https://github.com/moisesjurad0/design-and-ship): measure first, get a GO, then execute in one batch.
 - [panoptic-board](https://github.com/moisesjurad0/panoptic-board): one page for the person who runs many AI agents.
-
-## License
-
-Code: MIT. Texts and images: all rights reserved.
-<!-- TODO(owner): confirm the license before publishing and add the LICENSE file. -->
 
 ---
 
 ## Español
 
-**De la idea a la operación, de punta a punta.** Portafolio personal de Moisés Jurado, desarrollador
-y arquitecto senior en Lima, Perú. Es un único archivo HTML, bilingüe (EN | ES), sin dependencias ni
-paso de compilación. Para verlo en local: `python -m http.server 8000` y abrir `http://localhost:8000`.
-Mi CV en línea sigue vivo en [moisesjurad0.github.io/online-cv](https://moisesjurad0.github.io/online-cv).
+Portafolio personal de **Moisés Jurado — Python Engineer | Backend | DevOps**. Es un único archivo HTML
+(más una foto), bilingüe (EN | ES), sin dependencias ni paso de compilación. Para verlo en local:
+`python -m http.server 8000` y abrir `http://localhost:8000`. Mi CV en línea está en
+[moisesjurad0.github.io/online-cv](https://moisesjurad0.github.io/online-cv/).
