@@ -48,8 +48,8 @@ Jekyll and publish the files as they are.
 
 ## Related
 
-- [online-cv](https://github.com/moisesjurad0/online-cv): my résumé, at
-  [moisesjurad0.github.io/online-cv](https://moisesjurad0.github.io/online-cv/).
+- [cv](https://github.com/moisesjurad0/cv): my résumé, at
+  [moisesjurad0.github.io/cv](https://moisesjurad0.github.io/cv/).
 - [design-and-ship](https://github.com/moisesjurad0/design-and-ship): measure first, get a GO, then execute in one batch.
 - [panoptic-board](https://github.com/moisesjurad0/panoptic-board): one page for the person who runs many AI agents.
 
@@ -60,4 +60,4 @@ Jekyll and publish the files as they are.
 Portafolio personal de **Moisés Jurado — Python Engineer | Backend | DevOps**. Es un único archivo HTML
 (más una foto), bilingüe (EN | ES), sin dependencias ni paso de compilación. Para verlo en local:
 `python -m http.server 8000` y abrir `http://localhost:8000`. Mi CV en línea está en
-[moisesjurad0.github.io/online-cv](https://moisesjurad0.github.io/online-cv/).
+[moisesjurad0.github.io/cv](https://moisesjurad0.github.io/cv/).
