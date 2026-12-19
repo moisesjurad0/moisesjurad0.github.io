@@ -479,23 +479,35 @@ panoptic-board build</pre><p><a href="https://github.com/moisesjurad0/panoptic-b
   }
   /* Every way of navigating ends here. The target becomes current at once, so the next input always
      counts from where the reader is going, not from where the animation happens to be. */
-  var moving=false,endT=0,raf=0;
-  function settled(){moving=false;sync()}
+  var moving=false,raf=0,anim=0;
   function sync(){
     var i=Math.round(main.scrollLeft/main.clientWidth);
     if(i!==idx&&i>=0&&i<slides.length)update(i);
   }
+  /* The slide animation is ours (not the browser's smooth scroll) so it can be cut short: a new target
+     starts from wherever the deck is right now, with no wait, and a fast burst moves fast. */
+  function stopAnim(){if(anim){cancelAnimationFrame(anim);anim=0}}
+  function land(left){stopAnim();moving=false;main.style.scrollSnapType='';main.scrollLeft=left}
+  function glide(left){
+    stopAnim();
+    var from=main.scrollLeft,dist=left-from;
+    if(Math.abs(dist)<1){land(left);return}
+    moving=true;main.style.scrollSnapType='none';
+    var dur=Math.min(380,140+Math.abs(dist)/main.clientWidth*45),t0=performance.now();
+    (function step(now){
+      var p=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-p,3);
+      main.scrollLeft=from+dist*e;
+      if(p<1)anim=requestAnimationFrame(step);else land(left);
+    })(t0);
+  }
   function goTo(i,instant,keepHash){
     i=Math.max(0,Math.min(slides.length-1,i));
     var left=slides[i].offsetLeft;
-    moving=Math.abs(main.scrollLeft-left)>1;
-    clearTimeout(endT);if(moving)endT=setTimeout(settled,1000);
     update(i,keepHash);
-    main.scrollTo({left:left,top:0,behavior:(instant||reduce.matches)?'instant':'smooth'});
+    if(instant||reduce.matches)land(left);else glide(left);
   }
   /* a scroll we did not start (swipe, horizontal trackpad, focus) moves the current slide too */
   main.addEventListener('scroll',function(){
-    clearTimeout(endT);endT=setTimeout(settled,140);
     if(moving||raf)return;
     raf=requestAnimationFrame(function(){raf=0;if(!moving)sync()});
   },{passive:true});
@@ -516,17 +528,22 @@ panoptic-board build</pre><p><a href="https://github.com/moisesjurad0/panoptic-b
   });
   window.addEventListener('hashchange',function(){navTo(location.hash.slice(1))});
 
-  /* Wheel: one gesture, one slide. A gesture is a run of ticks in one direction with no pause in it;
-     only its first tick moves the deck and the rest (a fast spin, trackpad momentum) is swallowed,
-     never queued, so nothing is left to play back later. A tick the other way is a new gesture and
-     acts at once. There is no lock to wait for. */
-  var WHEEL_PAUSE=200,wDir=0,wLast=0;
+  /* Wheel: every notch is a slide. A mouse notch (>= 80 px, or a line-mode tick) moves exactly one slide;
+     smaller deltas (trackpads) accumulate and step one slide per 100 px. The count starts again after a
+     pause or a change of direction, and each step retargets the deck from where it is now, so a fast
+     spin travels the deck quickly, a reversal answers at once, and nothing is ever queued. */
+  var wAcc=0,wDir=0,wLast=0;
   main.addEventListener('wheel',function(e){
     if(e.ctrlKey||!e.deltaY||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
     e.preventDefault();
-    var dir=e.deltaY>0?1:-1,same=dir===wDir&&e.timeStamp-wLast<WHEEL_PAUSE;
+    var dy=e.deltaMode===1?e.deltaY*33:e.deltaMode===2?e.deltaY*main.clientHeight:e.deltaY;
+    var dir=dy>0?1:-1;
+    if(dir!==wDir||e.timeStamp-wLast>200)wAcc=0;
     wDir=dir;wLast=e.timeStamp;
-    if(!same)goTo(idx+dir);
+    var n;
+    if(Math.abs(dy)>=80){n=Math.max(1,Math.round(Math.abs(dy)/100));wAcc=0}
+    else{wAcc+=Math.abs(dy);n=Math.floor(wAcc/100);wAcc-=n*100}
+    if(n)goTo(idx+dir*n);
   },{passive:false});
 
   document.addEventListener('keydown',function(e){
