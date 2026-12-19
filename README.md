@@ -2,7 +2,7 @@
 
 # moisesjurad0.github.io
 
-**Moisés Jurado — Python Engineer | Backend | DevOps**
+**Moises Jurado — Python Engineer | Backend | DevOps**
 Personal portfolio: public projects, skills and contact.
 
 [![Live site](https://img.shields.io/badge/live-moisesjurad0.github.io-0b57a4.svg)](https://moisesjurad0.github.io)
@@ -20,15 +20,16 @@ English | [Español](#español)
 
 ## What it is
 
-A horizontal deck with four slides: home, projects, skills and contact. It is a **single HTML file**
+A horizontal deck with four sections: home, projects, skills and contact. It is a **single HTML file**
 (plus one photo) that you can read, fork and host anywhere.
 
 | | |
 |---|---|
 | **One file** | `index.html` with inline CSS and JS. No build step, no framework, no CDN. |
 | **Two languages** | English by default, Spanish with the `EN \| ES` toggle. All copy lives in one dictionary. |
-| **Deck navigation** | Mouse wheel, arrow keys, dots, or swipe. Respects `prefers-reduced-motion`. |
-| **Light and dark** | Follows the system theme, with a manual toggle. |
+| **Nothing scrolls** | Every slide fits one screen on desktop and mobile. A section that does not fit is split into more slides. |
+| **Deck navigation** | Mouse wheel (one gesture, one slide), arrow keys, dots, or swipe. Respects `prefers-reduced-motion`. |
+| **Light and dark** | Follows the system theme (`prefers-color-scheme`). There is no manual toggle. |
 | **Accessible** | Skip link, landmarks, focus states, keyboard-only flow. |
 
 ## Run it
@@ -57,7 +58,7 @@ Jekyll and publish the files as they are.
 
 ## Español
 
-Portafolio personal de **Moisés Jurado — Python Engineer | Backend | DevOps**. Es un único archivo HTML
+Portafolio personal de **Moises Jurado — Python Engineer | Backend | DevOps**. Es un único archivo HTML
 (más una foto), bilingüe (EN | ES), sin dependencias ni paso de compilación. Para verlo en local:
 `python -m http.server 8000` y abrir `http://localhost:8000`. Mi CV en línea está en
 [moisesjurad0.github.io/cv](https://moisesjurad0.github.io/cv/).

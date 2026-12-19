@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Moisés Jurado — Python Engineer | Backend | DevOps</title>
-<meta name="description" id="metaDesc" content="Moisés Jurado, Python Engineer focused on backend and DevOps. Public projects, skills and contact.">
+<meta name="color-scheme" content="light dark">
+<title>Moises Jurado — Python Engineer | Backend | DevOps</title>
+<meta name="description" id="metaDesc" content="Moises Jurado, Python Engineer focused on backend and DevOps. Public projects, skills and contact.">
+<script>document.documentElement.className='js'</script>
 <style>
 :root{
   --bg:#fbfaf7;--surface:#ffffff;--surface2:#f1efe9;--text:#1c1b19;--muted:#55524b;--line:#d9d5ca;
@@ -12,31 +14,26 @@
   --ph:#8a3b00;--ph-bg:#fff0e0;--code:#17202b;--code-ink:#e6edf5;--shadow:0 1px 2px rgba(0,0,0,.06),0 6px 20px rgba(0,0,0,.05);
   --s1:#6a3fb5;--s2:#0b5cad;--s3:#0b7a5a;--s4:#9a5b00;--s5:#b3321f;--s6:#4a5568;
 }
-:root[data-theme="dark"]{
-  --bg:#12141a;--surface:#1b1e26;--surface2:#232733;--text:#eceae4;--muted:#b4b0a6;--line:#363b49;
-  --accent:#7fb6ff;--accent-ink:#0b1220;--accent-soft:#1d2a3d;--warn-bg:#4a3a00;--warn-ink:#ffe9a6;
-  --ph:#ffb27a;--ph-bg:#3a2616;--code:#0c0e13;--code-ink:#dfe7f1;--shadow:none;
-  --s1:#b79cf2;--s2:#7fb6ff;--s3:#5fd3a8;--s4:#f0b45a;--s5:#ff8f7d;--s6:#b6c0d2;
-}
+/* the theme follows the system only (prefers-color-scheme); dark is a neutral near-black */
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#12141a;--surface:#1b1e26;--surface2:#232733;--text:#eceae4;--muted:#b4b0a6;--line:#363b49;
-    --accent:#7fb6ff;--accent-ink:#0b1220;--accent-soft:#1d2a3d;--warn-bg:#4a3a00;--warn-ink:#ffe9a6;
-    --ph:#ffb27a;--ph-bg:#3a2616;--code:#0c0e13;--code-ink:#dfe7f1;--shadow:none;
+  :root{
+    --bg:#0f0f0f;--surface:#181818;--surface2:#222222;--text:#eceae4;--muted:#b4b0a6;--line:#3a3a3a;
+    --accent:#7fb6ff;--accent-ink:#0b1220;--accent-soft:#1a2431;--warn-bg:#4a3a00;--warn-ink:#ffe9a6;
+    --ph:#ffb27a;--ph-bg:#3a2616;--code:#080808;--code-ink:#dfe7f1;--shadow:none;
     --s1:#b79cf2;--s2:#7fb6ff;--s3:#5fd3a8;--s4:#f0b45a;--s5:#ff8f7d;--s6:#b6c0d2;
   }
 }
 *{box-sizing:border-box}
-html,body{height:100%}
+html,body{height:100%;overscroll-behavior:none}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
 a{color:var(--accent)}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 .skip{position:absolute;left:-999px;top:0;background:var(--accent);color:var(--accent-ink);padding:8px 14px;z-index:99}
 .skip:focus{left:8px;top:8px}
-/* language toggle: fixed corner, visible on every slide */
-.lang{position:fixed;top:12px;right:8px;z-index:60;display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface);box-shadow:var(--shadow)}
-.lang button{border:0;background:transparent;color:var(--text);font:inherit;font-size:.8rem;font-weight:700;padding:3px 10px;cursor:pointer;line-height:1.5}
+/* language toggle: last item of the header bar, inside the content column */
+.lang{display:inline-flex;flex:none;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+.lang button{border:0;background:transparent;color:var(--text);font:inherit;font-size:.8rem;font-weight:700;padding:5px 10px;cursor:pointer;line-height:1.5}
 .lang button+button{border-left:1px solid var(--line)}
 .lang button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
 header.top{position:relative;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
@@ -46,6 +43,7 @@ header.top{position:relative;z-index:20;background:color-mix(in srgb,var(--bg) 9
 nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
 nav a{display:block;padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--text);font-size:.93rem}
 nav a:hover{background:var(--surface2)}
+nav a[aria-current]{background:var(--accent-soft);color:var(--accent);font-weight:600}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
 .btn.ghost{background:transparent;color:var(--accent)}
 .btn:hover{filter:brightness(1.08)}
@@ -58,22 +56,31 @@ nav a:hover{background:var(--surface2)}
   nav ul{flex-direction:column;padding:8px 20px 14px}
 }
 /* deck: horizontal slides */
-main{position:relative;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior:contain;scrollbar-width:none}
+/* overscroll is switched off on html only: measured in Chrome, any overscroll-behavior on the deck itself
+   lets a swipe back at the first slide leave the page (history navigation) */
+main{position:relative;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
 main::-webkit-scrollbar{display:none}
 main:focus{outline:none}
-@media(prefers-reduced-motion:no-preference){main{scroll-behavior:smooth}}
-section.slide{flex:0 0 100%;min-width:0;display:flex;padding:28px 0 36px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scroll-snap-align:start;scroll-snap-stop:always;border-right:1px solid var(--line)}
+section.slide{flex:0 0 100%;min-width:0;display:flex;padding:clamp(12px,3vh,28px) 0 clamp(14px,3.6vh,36px);overflow-y:auto;overflow-x:hidden;scroll-snap-align:start;scroll-snap-stop:always;border-right:1px solid var(--line)}
+/* A slide must not contain overscroll: that stops a horizontal swipe from reaching the deck.
+   With JS every slide is paginated to fit the viewport, so nothing scrolls; without JS the slide scrolls. */
+.js section.slide{overflow:hidden}
+.js main{touch-action:pan-x}
 section.slide>.wrap{width:100%;margin:auto}
 .js section.slide>.wrap{transition:opacity .45s ease,transform .45s ease}
 .js section.slide:not(.on)>.wrap{opacity:.25;transform:translateX(28px)}
 @media(prefers-reduced-motion:reduce){.js section.slide>.wrap{transition:none}.js section.slide:not(.on)>.wrap{transform:none}}
 .hint{margin-top:18px;font-size:.88rem;color:var(--muted)}
 .hint kbd{font:inherit;font-weight:700;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 6px;background:var(--surface)}
+.for-touch{display:none}
+@media(hover:none),(pointer:coarse){.for-pointer{display:none}.for-touch{display:inline}}
 /* deck controls */
 .deck{display:flex;align-items:center;gap:12px;padding:8px 16px 10px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--bg) 94%,transparent);position:relative}
 .deck .icon-btn{min-width:44px;min-height:40px;font-weight:700}
 .deck .icon-btn:disabled{opacity:.4;cursor:default}
-.dots{list-style:none;margin:0 auto;padding:0;display:flex;gap:2px;align-items:center}
+.dots{list-style:none;margin:0 auto;padding:0;display:flex;gap:2px;align-items:center;min-width:0;overflow:hidden}
+.dots[hidden]{display:none}
+.dots[hidden]+.count{margin:0 auto}
 .dot{border:0;background:transparent;padding:10px 5px;cursor:pointer;display:block}
 .dot i{display:block;width:10px;height:10px;border-radius:99px;background:var(--line);border:1px solid var(--muted);transition:width .25s,background .25s}
 .dot[aria-current="true"] i{width:28px;background:var(--accent);border-color:var(--accent)}
@@ -85,23 +92,29 @@ section.slide>.wrap{width:100%;margin:auto}
 .prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .35s}
 @media(prefers-reduced-motion:reduce){.prog i,.dot i{transition:none}}
 @media(max-width:620px){.count .t{display:none}.deck{gap:6px;padding:6px 8px 8px}.dot{padding:10px 3px}.dot[aria-current="true"] i{width:20px}}
-h1{font-size:clamp(2rem,5.2vw,3.4rem);line-height:1.1;margin:.2em 0 .4em;letter-spacing:-.02em}
+h1{font-size:clamp(1.75rem,min(5.2vw,8vh),3.4rem);line-height:1.1;margin:.2em 0 .4em;letter-spacing:-.02em}
 h2{font-size:clamp(1.5rem,3.2vw,2rem);margin:0 0 .3em;letter-spacing:-.01em}
 h3{margin:0 0 .3em;font-size:1.08rem}
-.eyebrow{color:var(--muted);font-size:.85rem;text-transform:uppercase;letter-spacing:.09em;font-weight:600}
+.eyebrow{color:var(--muted);font-size:.85rem;text-transform:uppercase;letter-spacing:.09em;font-weight:600;margin:0 0 .6em}
+.eyebrow .part,.case-head .part{color:var(--accent);border-color:var(--accent)}
+.eyebrow .part{margin-left:8px;letter-spacing:0}
 .lead{font-size:1.15rem;color:var(--muted);max-width:62ch}
-.sub{color:var(--muted);max-width:68ch;margin:0 0 28px}
+.sub{color:var(--muted);max-width:68ch;margin:0 0 clamp(12px,3vh,28px)}
 .hero-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:36px;align-items:center}
-@media(max-width:820px){.hero-grid{grid-template-columns:1fr}}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.avatar{width:100%;max-width:300px;height:auto;aspect-ratio:1;object-fit:cover;border-radius:24px;border:1px solid var(--line);justify-self:center;box-shadow:var(--shadow)}
+.avatar{width:100%;max-width:min(300px,38vh);height:auto;aspect-ratio:1;object-fit:cover;border-radius:24px;border:1px solid var(--line);justify-self:center;box-shadow:var(--shadow)}
+@media(max-width:820px){
+  /* one column: the photo shrinks to a badge beside the eyebrow so the home fits one screen */
+  .hero-grid{grid-template-columns:auto 1fr;gap:0 14px}
+  .hero-text{display:contents}
+  .hero-text>*{grid-column:1/-1}
+  .hero-text>.eyebrow{grid-column:2;grid-row:1;margin:0}
+  .avatar{grid-column:1;grid-row:1;width:64px;border-radius:16px}
+}
 .c1{--c:var(--s1)}.c2{--c:var(--s2)}.c3{--c:var(--s3)}.c4{--c:var(--s4)}.c5{--c:var(--s5)}.c6{--c:var(--s6)}
 .note{margin-top:14px;font-size:.88rem;color:var(--muted)}
 /* cases */
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
-.tab{border:1px solid var(--line);background:var(--surface);color:var(--text);padding:10px 14px;border-radius:10px;font:inherit;cursor:pointer;font-weight:600}
-.tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.case[hidden]{display:none}
+.case+.case{margin-top:28px}
 .case-head{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;margin-bottom:14px}
 .tag{font-size:.78rem;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--muted);background:var(--surface)}
 .stages{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
@@ -111,7 +124,7 @@ h3{margin:0 0 .3em;font-size:1.08rem}
 .stage h4{margin:0 0 6px;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--c)}
 .stage p{margin:.2em 0}
 .stage ul{margin:.3em 0;padding-left:1.1em}
-pre{background:var(--code);color:var(--code-ink);border-radius:8px;padding:12px;overflow:auto;font-size:.82rem;line-height:1.5;margin:.5em 0}
+pre{background:var(--code);color:var(--code-ink);border-radius:8px;padding:12px;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.82rem;line-height:1.5;margin:.5em 0}
 .result{background:var(--accent-soft)}
 /* skills */
 .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
@@ -132,18 +145,25 @@ footer{padding:22px 0 0;color:var(--muted);font-size:.9rem}
 .toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50;max-width:90vw}
 .toast.show{opacity:1}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
+@media(max-width:620px){
+  .wrap{padding:0 16px}
+  .lead{font-size:1rem}
+  .cta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+  .btn{justify-content:center;padding:9px 10px;text-align:center}
+  .hint{margin-top:12px;font-size:.84rem}
+  .stage{padding:12px 14px}
+  .card{padding:14px 16px}
+  .links li{padding:6px 0}
+  footer{padding-top:14px}
+}
 </style>
 </head>
 <body>
 <a class="skip" href="#contenido" data-i18n="skip">Skip to content</a>
-<div class="lang" role="group" aria-label="Language / Idioma">
-  <button type="button" id="langEn" data-lang="en" aria-pressed="true" lang="en" title="English">EN</button>
-  <button type="button" id="langEs" data-lang="es" aria-pressed="false" lang="es" title="Español">ES</button>
-</div>
 
 <header class="top">
   <div class="wrap bar">
-    <a class="brand" href="#inicio">Moisés Jurado<small>moisesjurad0.github.io</small></a>
+    <a class="brand" href="#inicio">Moises Jurado<small>moisesjurad0.github.io</small></a>
     <nav id="nav" data-i18n-aria="nav.aria" aria-label="Main">
       <ul>
         <li><a href="#proyectos" data-i18n="nav.pro">Projects</a></li>
@@ -151,7 +171,10 @@ footer{padding:22px 0 0;color:var(--muted);font-size:.9rem}
         <li><a href="#contacto" data-i18n="nav.con">Contact</a></li>
       </ul>
     </nav>
-    <button class="icon-btn" id="themeBtn" type="button" data-i18n="theme" data-i18n-aria="theme.aria" aria-label="Switch between light and dark theme">Theme</button>
+    <div class="lang" role="group" aria-label="Language / Idioma">
+      <button type="button" id="langEn" data-lang="en" aria-pressed="true" lang="en" title="English">EN</button>
+      <button type="button" id="langEs" data-lang="es" aria-pressed="false" lang="es" title="Español">ES</button>
+    </div>
     <button class="icon-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" data-i18n="menu" data-i18n-aria="menu.aria" aria-label="Open menu">Menu</button>
   </div>
 </header>
@@ -161,18 +184,19 @@ footer{padding:22px 0 0;color:var(--muted);font-size:.9rem}
 <!-- HERO -->
 <section id="inicio" class="slide hero" aria-roledescription="slide">
   <div class="wrap hero-grid">
-    <div>
+    <div class="hero-text">
       <p class="eyebrow">Python Engineer | Backend | DevOps</p>
       <h1 data-i18n="hero.h1">I take a system from idea to operation, end to end.</h1>
       <p class="lead" data-i18n="hero.lead">Python developer with a strong background in backend and DevOps. At Grupo UNACEM, since January 2024, I build REST APIs with FastAPI, deploy them on Azure and look after their CI/CD pipelines.</p>
       <div class="cta">
         <a class="btn" href="#proyectos" data-i18n="hero.cta1">See my projects</a>
-        <a class="btn ghost" href="https://moisesjurad0.github.io/cv/" target="_blank" rel="noopener noreferrer" data-i18n="hero.cta2">Online CV</a>
-        <a class="btn ghost" href="#contacto" data-i18n="hero.cta3">Contact</a>
+        <a class="btn ghost" href="#habilidades" data-i18n="nav.hab">Skills</a>
+        <a class="btn ghost" href="#contacto" data-i18n="nav.con">Contact</a>
+        <a class="btn ghost" href="https://moisesjurad0.github.io/cv/" target="_blank" rel="noopener noreferrer"><span data-i18n="hero.cta2">Online CV</span> <span aria-hidden="true">↗</span></a>
       </div>
-      <p class="hint" data-i18n-html="hero.hint">This page moves to the right: mouse wheel, <kbd>←</kbd> <kbd>→</kbd>, the dots below, or swipe.</p>
+      <p class="hint"><span class="for-pointer" data-i18n-html="hero.hintPointer">This page moves to the right: mouse wheel, <kbd>←</kbd> <kbd>→</kbd>, or the dots below.</span><span class="for-touch" data-i18n="hero.hintTouch">This page moves to the right: swipe, or tap the dots below.</span></p>
     </div>
-    <img class="avatar" src="assets/profile.png" width="300" height="300" alt="Photo of Moisés Jurado" data-i18n-aria="hero.photo">
+    <img class="avatar" src="assets/profile.png" width="300" height="300" alt="Photo of Moises Jurado" data-i18n-aria="hero.photo">
   </div>
 </section>
 
@@ -180,17 +204,12 @@ footer{padding:22px 0 0;color:var(--muted);font-size:.9rem}
 <section id="proyectos" class="slide" aria-roledescription="slide">
   <div class="wrap">
     <p class="eyebrow" data-i18n="pro.eyebrow">Projects</p>
-    <h2 data-i18n="pro.h">Two public projects you can read, run and test.</h2>
-    <p class="sub" data-i18n="pro.sub">Both are open source under the MIT license, with documentation in English and Spanish.</p>
+    <h2 class="intro" data-i18n="pro.h">Two public projects you can read, run and test.</h2>
+    <p class="sub intro" data-i18n="pro.sub">Both are open source under the MIT license, with documentation in English and Spanish.</p>
 
-    <div class="tabs" role="tablist" data-i18n-aria="pro.tabs" aria-label="Projects">
-      <button class="tab" role="tab" id="t-panoptic" aria-controls="caso-panoptic" aria-selected="true" type="button">panoptic-board</button>
-      <button class="tab" role="tab" id="t-ship" aria-controls="caso-ship" aria-selected="false" type="button">design&amp;ship</button>
-    </div>
-
-    <article class="case" id="caso-panoptic" role="tabpanel" aria-labelledby="t-panoptic">
-      <div class="case-head"><h3 data-i18n="c1.h">panoptic-board — one page for whoever runs many AI agents</h3><span class="tag">MIT</span><span class="tag">Python</span><span class="tag" data-i18n="c1.tag2">zero dependencies</span></div>
-      <div class="stages">
+    <article class="case group" id="caso-panoptic">
+      <div class="case-head ghead"><h3 data-i18n="c1.h">panoptic-board — one page for whoever runs many AI agents</h3><span class="tag">MIT</span><span class="tag">Python</span><span class="tag" data-i18n="c1.tag2">zero dependencies</span></div>
+      <div class="stages flow">
         <div class="stage c1"><h4 data-i18n="s.problem">Problem</h4><p data-i18n="c1.p">When several AI agents work in parallel, the chat is where work gets lost: a question scrolls away, an agent finishes and nobody writes down the result. panoptic-board keeps whatever needs an answer in a row with an owner, a recommendation and a state, in one JSON file, and generates a single page from it.</p></div>
         <div class="stage c2"><h4 data-i18n="s.arch">Architecture</h4><p data-i18n="c1.a">Domain, application, interface and infrastructure layers, with queries and commands kept apart (CQRS). The rules are import-linter contracts: the domain imports nothing from the other layers or from web frameworks, and the build fails if a layer breaks them.</p></div>
         <div class="stage c3"><h4 data-i18n="s.code">Code and tests</h4><p data-i18n="c1.c">Python 3.10+ with no runtime dependencies for the core, and one self-contained HTML page as output. Tests per layer, architecture tests and end-to-end tests in a real browser.</p></div>
@@ -201,9 +220,9 @@ panoptic-board build</pre><p><a href="https://github.com/moisesjurad0/panoptic-b
       </div>
     </article>
 
-    <article class="case" id="caso-ship" role="tabpanel" aria-labelledby="t-ship" hidden>
-      <div class="case-head"><h3 data-i18n="c2.h">design&amp;ship — design long, ship once</h3><span class="tag">MIT</span><span class="tag">Claude Code plugin</span></div>
-      <div class="stages">
+    <article class="case group" id="caso-ship">
+      <div class="case-head ghead"><h3 data-i18n="c2.h">design&amp;ship — design long, ship once</h3><span class="tag">MIT</span><span class="tag">Claude Code plugin</span></div>
+      <div class="stages flow">
         <div class="stage c1"><h4 data-i18n="s.problem">Problem</h4><p data-i18n="c2.p">Agent-driven infrastructure work often goes step by step from the chat: the order of dependencies is lost, contradictions surface in the middle of an apply, the most expensive moment, and nothing is left behind to audit.</p></div>
         <div class="stage c2"><h4 data-i18n="s.method">Method</h4><p data-i18n="c2.a">Measure first, design at length, wait for a human GO, then execute the whole batch in one go and close with docs and lessons. Every claim is labeled MEASURED (with the command that proves it) or INFERRED.</p></div>
         <div class="stage c3"><h4 data-i18n="s.code">Code and tests</h4><p data-i18n="c2.c">A Claude Code plugin: one skill with templates and prompts, plus three slash commands (/design-and-ship:design, :ship and :close). No hooks, no MCP servers, no network access.</p></div>
@@ -219,16 +238,16 @@ panoptic-board build</pre><p><a href="https://github.com/moisesjurad0/panoptic-b
 <section id="habilidades" class="slide" aria-roledescription="slide">
   <div class="wrap">
     <p class="eyebrow" data-i18n="hab.eyebrow">Skills</p>
-    <h2 data-i18n="hab.h">What I work with.</h2>
-    <p class="sub" data-i18n-html="hab.sub">The full history is in my <a href="https://moisesjurad0.github.io/cv/" target="_blank" rel="noopener noreferrer">online CV</a>.</p>
-    <div class="skills">
+    <h2 class="intro" data-i18n="hab.h">What I work with.</h2>
+    <p class="sub intro" data-i18n-html="hab.sub">The full history is in my <a href="https://moisesjurad0.github.io/cv/" target="_blank" rel="noopener noreferrer">online CV</a>.</p>
+    <div class="group"><div class="skills flow">
       <div class="skill c1"><h3>Python</h3><ul><li>FastAPI, SQLAlchemy, SQLModel, Pydantic</li><li data-i18n="k1b">Pytest, Playwright, Selenium</li><li data-i18n="k1c">Scrapy, Beautiful Soup, Pandas</li></ul></div>
       <div class="skill c2"><h3 data-i18n="k2">Architecture and APIs</h3><ul><li data-i18n="k2a">Layered and hexagonal design, CQRS</li><li data-i18n="k2b">Dependency rules checked with import-linter</li><li>REST, Swagger, RFC 9457</li></ul></div>
       <div class="skill c3"><h3 data-i18n="k3">Databases</h3><ul><li>Azure SQL, Microsoft SQL Server</li><li>Oracle Database (PL/SQL)</li><li>SQLite</li></ul></div>
       <div class="skill c4"><h3>Cloud</h3><ul><li>Azure: App Service, Functions, Logic Apps, Key Vault</li><li>AWS: SAM, Lambda, DynamoDB</li></ul></div>
       <div class="skill c5"><h3>DevOps</h3><ul><li>Azure DevOps, GitHub Actions, BitBucket Pipelines</li><li>Docker and Docker Compose</li><li>Terraform</li></ul></div>
       <div class="skill c6"><h3 data-i18n="k6">Certifications</h3><ul><li>AWS Cloud Quest: Cloud Practitioner</li><li>Microsoft Certified: Azure Fundamentals</li><li>Professional Scrum Developer I (PSD I)</li><li><a href="https://www.credly.com/users/moisesjurad0" target="_blank" rel="noopener noreferrer" data-i18n="k6l">All badges on Credly</a></li></ul></div>
-    </div>
+    </div></div>
   </div>
 </section>
 
@@ -252,7 +271,7 @@ panoptic-board build</pre><p><a href="https://github.com/moisesjurad0/panoptic-b
         </ul>
       </div>
     </div>
-    <footer>© Moisés Jurado · moisesjurad0.github.io · <a href="https://github.com/moisesjurad0/moisesjurad0.github.io" target="_blank" rel="noopener noreferrer" data-i18n="foot.src">Source of this page</a></footer>
+    <footer>© Moises Jurado · moisesjurad0.github.io · <a href="https://github.com/moisesjurad0/moisesjurad0.github.io" target="_blank" rel="noopener noreferrer" data-i18n="foot.src">Source of this page</a></footer>
   </div>
 </section>
 </main>
@@ -272,15 +291,16 @@ panoptic-board build</pre><p><a href="https://github.com/moisesjurad0/panoptic-b
   en:{
     'skip':'Skip to content',
     'nav.aria':'Main','nav.pro':'Projects','nav.hab':'Skills','nav.con':'Contact',
-    'theme':'Theme','theme.aria':'Switch between light and dark theme','menu':'Menu','menu.aria':'Open menu',
+    'menu':'Menu','menu.aria':'Open menu',
     'sl.inicio':'Home','sl.proyectos':'Projects','sl.habilidades':'Skills','sl.contacto':'Contact',
     'hero.h1':'I take a system from idea to operation, end to end.',
     'hero.lead':'Python developer with a strong background in backend and DevOps. At Grupo UNACEM, since January 2024, I build REST APIs with FastAPI, deploy them on Azure and look after their CI/CD pipelines.',
-    'hero.cta1':'See my projects','hero.cta2':'Online CV','hero.cta3':'Contact',
-    'hero.hint':'This page moves to the right: mouse wheel, <kbd>←</kbd> <kbd>→</kbd>, the dots below, or swipe.',
-    'hero.photo':'Photo of Moisés Jurado',
+    'hero.cta1':'See my projects','hero.cta2':'Online CV',
+    'hero.hintPointer':'This page moves to the right: mouse wheel, <kbd>←</kbd> <kbd>→</kbd>, or the dots below.',
+    'hero.hintTouch':'This page moves to the right: swipe, or tap the dots below.',
+    'hero.photo':'Photo of Moises Jurado',
     'pro.eyebrow':'Projects','pro.h':'Two public projects you can read, run and test.',
-    'pro.sub':'Both are open source under the MIT license, with documentation in English and Spanish.','pro.tabs':'Projects',
+    'pro.sub':'Both are open source under the MIT license, with documentation in English and Spanish.',
     's.problem':'Problem','s.arch':'Architecture','s.method':'Method','s.code':'Code and tests','s.ci':'CI/CD','s.try':'Try it','repo':'Repository on GitHub',
     'c1.h':'panoptic-board — one page for whoever runs many AI agents','c1.tag2':'zero dependencies',
     'c1.p':'When several AI agents work in parallel, the chat is where work gets lost: a question scrolls away, an agent finishes and nobody writes down the result. panoptic-board keeps whatever needs an answer in a row with an owner, a recommendation and a state, in one JSON file, and generates a single page from it.',
@@ -302,21 +322,22 @@ panoptic-board build</pre><p><a href="https://github.com/moisesjurad0/panoptic-b
     'con.eyebrow':'Contact','con.h':"Let's talk about your system.",'con.write':'Write to me','con.cv':'See my online CV','con.linksH':'Links',
     'foot.src':'Source of this page',
     'deck.aria':'Slide navigation','deck.prev':'Previous slide','deck.next':'Next slide','deck.slides':'Slides','deck.go':'Go to slide ',
-    'meta.title':'Moisés Jurado — Python Engineer | Backend | DevOps',
-    'meta.desc':'Moisés Jurado, Python Engineer focused on backend and DevOps. Public projects, skills and contact.'
+    'meta.title':'Moises Jurado — Python Engineer | Backend | DevOps',
+    'meta.desc':'Moises Jurado, Python Engineer focused on backend and DevOps. Public projects, skills and contact.'
   },
   es:{
     'skip':'Saltar al contenido',
     'nav.aria':'Principal','nav.pro':'Proyectos','nav.hab':'Habilidades','nav.con':'Contacto',
-    'theme':'Tema','theme.aria':'Cambiar entre tema claro y oscuro','menu':'Menú','menu.aria':'Abrir menú',
+    'menu':'Menú','menu.aria':'Abrir menú',
     'sl.inicio':'Inicio','sl.proyectos':'Proyectos','sl.habilidades':'Habilidades','sl.contacto':'Contacto',
     'hero.h1':'Llevo un sistema de la idea a la operación, de punta a punta.',
     'hero.lead':'Desarrollador Python con sólida experiencia en backend y DevOps. En Grupo UNACEM, desde enero de 2024, construyo APIs REST con FastAPI, las despliego en Azure y me ocupo de sus pipelines de CI/CD.',
-    'hero.cta1':'Ver mis proyectos','hero.cta2':'CV en línea','hero.cta3':'Contacto',
-    'hero.hint':'Esta página avanza hacia la derecha: rueda del ratón, <kbd>←</kbd> <kbd>→</kbd>, los puntos de abajo o desliza con el dedo.',
-    'hero.photo':'Foto de Moisés Jurado',
+    'hero.cta1':'Ver mis proyectos','hero.cta2':'CV en línea',
+    'hero.hintPointer':'Esta página avanza hacia la derecha: rueda del ratón, <kbd>←</kbd> <kbd>→</kbd> o los puntos de abajo.',
+    'hero.hintTouch':'Esta página avanza hacia la derecha: desliza con el dedo o toca los puntos de abajo.',
+    'hero.photo':'Foto de Moises Jurado',
     'pro.eyebrow':'Proyectos','pro.h':'Dos proyectos públicos que puedes leer, ejecutar y probar.',
-    'pro.sub':'Ambos son de código abierto con licencia MIT y documentación en inglés y español.','pro.tabs':'Proyectos',
+    'pro.sub':'Ambos son de código abierto con licencia MIT y documentación en inglés y español.',
     's.problem':'Problema','s.arch':'Arquitectura','s.method':'Método','s.code':'Código y pruebas','s.ci':'CI/CD','s.try':'Pruébalo','repo':'Repositorio en GitHub',
     'c1.h':'panoptic-board — una página para quien dirige muchos agentes de IA','c1.tag2':'cero dependencias',
     'c1.p':'Cuando varios agentes de IA trabajan en paralelo, el chat es donde el trabajo se pierde: una pregunta se va hacia arriba, un agente termina y nadie anota el resultado. panoptic-board guarda lo que necesita respuesta en una fila con responsable, recomendación y estado, en un solo archivo JSON, y genera una página a partir de él.',
@@ -338,8 +359,8 @@ panoptic-board build</pre><p><a href="https://github.com/moisesjurad0/panoptic-b
     'con.eyebrow':'Contacto','con.h':'Hablemos de tu sistema.','con.write':'Escríbeme','con.cv':'Ver mi CV en línea','con.linksH':'Enlaces',
     'foot.src':'Código de esta página',
     'deck.aria':'Navegación entre diapositivas','deck.prev':'Diapositiva anterior','deck.next':'Diapositiva siguiente','deck.slides':'Diapositivas','deck.go':'Ir a la diapositiva ',
-    'meta.title':'Moisés Jurado — Python Engineer | Backend | DevOps',
-    'meta.desc':'Moisés Jurado, Python Engineer especializado en backend y DevOps. Proyectos públicos, habilidades y contacto.'
+    'meta.title':'Moises Jurado — Python Engineer | Backend | DevOps',
+    'meta.desc':'Moises Jurado, Python Engineer especializado en backend y DevOps. Proyectos públicos, habilidades y contacto.'
   }};
   var LANGS=['en','es'];
   var lang='en';
@@ -347,89 +368,144 @@ panoptic-board build</pre><p><a href="https://github.com/moisesjurad0/panoptic-b
   function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
   function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
 
-  /* ---------- theme + menu ---------- */
-  var root=document.documentElement,btn=document.getElementById('themeBtn');root.classList.add('js');
-  var saved=load('theme');
-  if(saved)root.setAttribute('data-theme',saved);
-  btn.addEventListener('click',function(){
-    var dark=root.getAttribute('data-theme')==='dark'||(!root.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme:dark)').matches);
-    var next=dark?'light':'dark';root.setAttribute('data-theme',next);store('theme',next);
-  });
+  /* ---------- menu ---------- */
+  var root=document.documentElement;
   var menu=document.getElementById('menuBtn'),nav=document.getElementById('nav');
+  var navLinks=[].slice.call(nav.querySelectorAll('a'));
   menu.addEventListener('click',function(){var o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
   nav.addEventListener('click',function(e){if(e.target.tagName==='A'){nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}});
 
-  /* ---------- tabs (projects) ---------- */
-  var tabs=[].slice.call(document.querySelectorAll('.tab'));
-  var caseHash=null;
-  function show(id){
-    tabs.forEach(function(t){var on=t.getAttribute('aria-controls')===id;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;
-      document.getElementById(t.getAttribute('aria-controls')).hidden=!on});
-  }
-  tabs.forEach(function(t,i){
-    t.addEventListener('click',function(){var id=t.getAttribute('aria-controls');show(id);caseHash=id;setHash(id)});
-    t.addEventListener('keydown',function(e){
-      var j=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:-1;
-      if(j<0)return;e.preventDefault();var n=tabs[(j+tabs.length)%tabs.length];n.focus();n.click();
-    });
-  });
-  show('caso-panoptic');
-
-  /* ---------- deck: horizontal slides ---------- */
+  /* ---------- deck: horizontal slides, each one fits the viewport ---------- */
   var main=document.getElementById('contenido');
-  var slides=[].slice.call(main.querySelectorAll(':scope > section'));
-  var ids=slides.map(function(s){return s.id});
-  var casosIdx=ids.indexOf('proyectos');
   var reduce=matchMedia('(prefers-reduced-motion:reduce)');
   var dotsEl=document.getElementById('dots'),countEl=document.getElementById('count'),fill=document.getElementById('progFill');
   var prev=document.getElementById('prev'),next=document.getElementById('next');
-  var idx=0,dots=[];
-  function title(i){return T('sl.'+ids[i])}
-  slides.forEach(function(s,i){
-    var li=document.createElement('li'),b=document.createElement('button');
-    b.type='button';b.className='dot';b.innerHTML='<i></i>';
-    b.addEventListener('click',function(){goTo(i)});
-    li.appendChild(b);dotsEl.appendChild(li);dots.push(b);
+  var slides=[],dots=[],anchors={},idx=0;
+
+  /* What the author wrote. A section made of .group > .flow blocks is laid out on as many slides as
+     the viewport needs ("if it does not fit, it becomes another page"); any other section is one slide. */
+  var model=[].slice.call(main.querySelectorAll(':scope > section')).map(function(sec){
+    var groups=[].slice.call(sec.querySelectorAll('.group')).map(function(g){
+      var flow=g.querySelector('.flow');
+      return {id:g.id,head:g.querySelector('.ghead'),cls:flow.className,items:[].slice.call(flow.children)};
+    });
+    return {id:sec.id,el:sec,groups:groups,head:groups.length?[].slice.call(sec.querySelector('.wrap').children).filter(function(n){return !n.classList.contains('group')}):[]};
   });
-  function setHash(h){try{history.replaceState(null,'','#'+h)}catch(e){}}
-  function goTo(i,instant){
-    i=Math.max(0,Math.min(slides.length-1,i));
-    main.scrollTo({left:slides[i].offsetLeft,top:0,behavior:(instant||reduce.matches)?'auto':'smooth'});
+  function over(s){return s.scrollHeight>s.clientHeight}
+  /* last resort when a single block is taller than the screen (a phone in landscape): shrink it */
+  function fit(s){
+    var w=s.firstElementChild;w.style.zoom='';
+    for(var z=.95;over(s)&&z>=.5;z-=.05)w.style.zoom=z.toFixed(2);
   }
+  /* the authored node goes on the first slide, a copy of it on the following ones */
+  function fresh(n,authored){
+    if(!authored)n=n.cloneNode(true);
+    [].forEach.call(n.querySelectorAll('.part'),function(b){b.parentNode.removeChild(b)});
+    return n;
+  }
+  function newSlide(m,g,firstInSec,firstInGroup){
+    var s=document.createElement('section'),w=document.createElement('div'),grid=document.createElement('div');
+    var label=document.createElement('span'),host=null;
+    s.className='slide';s.setAttribute('aria-roledescription','slide');
+    s.setAttribute('data-sec',m.id);s.setAttribute('data-hash',firstInSec||!g.id?m.id:g.id);
+    if(firstInSec)s.id=m.id;
+    w.className='wrap';grid.className=g.cls;if(firstInGroup&&g.id)grid.id=g.id;
+    label.className='tag part';label.textContent='0/0';
+    m.head.forEach(function(n){
+      if(!firstInSec&&n.classList.contains('intro'))return;
+      n=fresh(n,firstInSec);w.appendChild(n);
+      if(n.classList.contains('eyebrow'))host=n;
+    });
+    if(g.head){host=fresh(g.head,firstInGroup);w.appendChild(host)}
+    if(host)host.appendChild(label);
+    w.appendChild(grid);s.appendChild(w);main.appendChild(s);
+    return {el:s,grid:grid,label:label};
+  }
+  function layout(){
+    var cur=slides[idx],ref=cur&&(cur.querySelector('.flow > *')||cur);
+    main.textContent='';slides=[];anchors={};
+    model.forEach(function(m){
+      if(!m.groups.length){
+        m.el.setAttribute('data-sec',m.id);m.el.setAttribute('data-hash',m.id);
+        anchors[m.id]=slides.length;main.appendChild(m.el);slides.push(m.el);fit(m.el);return;
+      }
+      var firstInSec=true;
+      m.groups.forEach(function(g){
+        var pages=[],pg=null;
+        g.items.forEach(function(it){
+          if(pg){pg.grid.appendChild(it);if(over(pg.el)){pg.grid.removeChild(it);pg=null}}
+          if(pg)return;
+          pg=newSlide(m,g,firstInSec,!pages.length);
+          if(firstInSec)anchors[m.id]=slides.length;
+          if(!pages.length&&g.id)anchors[g.id]=slides.length;
+          firstInSec=false;pages.push(pg);slides.push(pg.el);pg.grid.appendChild(it);
+        });
+        pages.forEach(function(p,k){
+          if(pages.length>1)p.label.textContent=(k+1)+'/'+pages.length;
+          else if(p.label.parentNode)p.label.parentNode.removeChild(p.label);
+          fit(p.el);
+        });
+      });
+    });
+    dotsEl.textContent='';dotsEl.hidden=false;
+    dots=slides.map(function(s,i){
+      var li=document.createElement('li'),b=document.createElement('button');
+      b.type='button';b.className='dot';b.innerHTML='<i></i>';
+      b.addEventListener('click',function(){goTo(i)});
+      li.appendChild(b);dotsEl.appendChild(li);return b;
+    });
+    dotsEl.hidden=dotsEl.scrollWidth>dotsEl.clientWidth;
+    labels();
+    var i=ref?slides.indexOf(ref.closest('section.slide')):0;
+    goTo(i<0?0:i,true,true);
+  }
+  function title(i){return T('sl.'+slides[i].getAttribute('data-sec'))}
+  function setHash(h){try{history.replaceState(null,'','#'+h)}catch(e){}}
   function labels(){
     slides.forEach(function(s,i){s.setAttribute('aria-label',title(i))});
     dots.forEach(function(b,i){b.title=title(i);b.setAttribute('aria-label',T('deck.go')+(i+1)+': '+title(i))});
   }
+  /* the single place that says "slide i is the current one": dots, counter, top nav and hash */
   function update(i,keepHash){
-    idx=i;
+    idx=i;var sec=slides[i].getAttribute('data-sec');
     slides.forEach(function(s,k){s.classList.toggle('on',k===i)});
     dots.forEach(function(d,k){if(k===i)d.setAttribute('aria-current','true');else d.removeAttribute('aria-current')});
+    navLinks.forEach(function(a){if(a.getAttribute('href')==='#'+sec)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
     fill.style.width=((i+1)/slides.length*100)+'%';
     countEl.innerHTML='<b>'+(i+1)+' / '+slides.length+'</b><span class="t"> · '+title(i)+'</span>';
     prev.disabled=i===0;next.disabled=i===slides.length-1;
-    if(i!==casosIdx)caseHash=null;
-    if(!keepHash)setHash(i===casosIdx&&caseHash?caseHash:ids[i]);
+    if(!keepHash)setHash(slides[i].getAttribute('data-hash'));
   }
-  var raf=0;
+  /* Every way of navigating ends here. The target becomes current at once, so the next input always
+     counts from where the reader is going, not from where the animation happens to be. */
+  var moving=false,endT=0,raf=0;
+  function settled(){moving=false;sync()}
+  function sync(){
+    var i=Math.round(main.scrollLeft/main.clientWidth);
+    if(i!==idx&&i>=0&&i<slides.length)update(i);
+  }
+  function goTo(i,instant,keepHash){
+    i=Math.max(0,Math.min(slides.length-1,i));
+    var left=slides[i].offsetLeft;
+    moving=Math.abs(main.scrollLeft-left)>1;
+    clearTimeout(endT);if(moving)endT=setTimeout(settled,1000);
+    update(i,keepHash);
+    main.scrollTo({left:left,top:0,behavior:(instant||reduce.matches)?'instant':'smooth'});
+  }
+  /* a scroll we did not start (swipe, horizontal trackpad, focus) moves the current slide too */
   main.addEventListener('scroll',function(){
-    if(raf)return;
-    raf=requestAnimationFrame(function(){raf=0;
-      var i=Math.round(main.scrollLeft/main.clientWidth);
-      if(i!==idx&&i>=0&&i<slides.length)update(i);
-    });
+    clearTimeout(endT);endT=setTimeout(settled,140);
+    if(moving||raf)return;
+    raf=requestAnimationFrame(function(){raf=0;if(!moving)sync()});
   },{passive:true});
-  window.addEventListener('resize',function(){goTo(idx,true)});
+  var resT=0;
+  window.addEventListener('resize',function(){clearTimeout(resT);resT=setTimeout(layout,120)});
   prev.addEventListener('click',function(){goTo(idx-1)});
   next.addEventListener('click',function(){goTo(idx+1)});
 
   function navTo(id,instant){
-    var si=ids.indexOf(id);
-    if(si<0){
-      var el=id&&document.getElementById(id);
-      if(el&&el.classList.contains('case')){show(id);caseHash=id;si=casosIdx;slides[si].scrollTop=0}
-      else return false;
-    }else if(id!=='proyectos'){caseHash=null}
-    goTo(si,instant);setHash(id);return true;
+    if(!id||!anchors.hasOwnProperty(id))return false;
+    goTo(anchors[id],instant);setHash(id);return true;
   }
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a[href^="#"]');
@@ -439,24 +515,23 @@ panoptic-board build</pre><p><a href="https://github.com/moisesjurad0/panoptic-b
   });
   window.addEventListener('hashchange',function(){navTo(location.hash.slice(1))});
 
-  var lock=false,lastW=0,innerUntil=0;
-  function release(){setTimeout(function(){if(performance.now()-lastW>140)lock=false;else release()},620)}
+  /* Wheel: one gesture, one slide. A gesture is a run of ticks in one direction with no pause in it;
+     only its first tick moves the deck and the rest (a fast spin, trackpad momentum) is swallowed,
+     never queued, so nothing is left to play back later. A tick the other way is a new gesture and
+     acts at once. There is no lock to wait for. */
+  var WHEEL_PAUSE=200,wDir=0,wLast=0;
   main.addEventListener('wheel',function(e){
-    if(e.ctrlKey||e.deltaY===0||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
-    var now=performance.now(),dir=e.deltaY>0?1:-1,s=slides[idx];
-    var canInner=dir>0?(s.scrollTop+s.clientHeight<s.scrollHeight-1):(s.scrollTop>0);
-    if(canInner){innerUntil=now+260;return}
+    if(e.ctrlKey||!e.deltaY||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
     e.preventDefault();
-    if(now<innerUntil){innerUntil=now+260;return}
-    lastW=now;
-    if(lock)return;
-    lock=true;goTo(idx+dir);release();
+    var dir=e.deltaY>0?1:-1,same=dir===wDir&&e.timeStamp-wLast<WHEEL_PAUSE;
+    wDir=dir;wLast=e.timeStamp;
+    if(!same)goTo(idx+dir);
   },{passive:false});
 
   document.addEventListener('keydown',function(e){
     if(e.altKey||e.ctrlKey||e.metaKey||e.defaultPrevented)return;
     var t=e.target;
-    if(t&&t.closest&&t.closest('[role="tab"],input,textarea,select,[contenteditable]'))return;
+    if(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'))return;
     var k=e.key,to=null;
     if(k==='ArrowRight'||k==='PageDown')to=idx+1;
     else if(k==='ArrowLeft'||k==='PageUp')to=idx-1;
@@ -482,7 +557,7 @@ panoptic-board build</pre><p><a href="https://github.com/moisesjurad0/panoptic-b
     document.title=T('meta.title');
     document.getElementById('metaDesc').setAttribute('content',T('meta.desc'));
     langBtns.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-lang')===l?'true':'false')});
-    labels();update(idx,true);
+    layout();
   }
   langBtns.forEach(function(b){b.addEventListener('click',function(){applyLang(b.getAttribute('data-lang'),true)})});
 
@@ -491,7 +566,7 @@ panoptic-board build</pre><p><a href="https://github.com/moisesjurad0/panoptic-b
   var initial=(q&&LANGS.indexOf(q)>=0)?q:(LANGS.indexOf(load('lang'))>=0?load('lang'):'en');
   applyLang(initial,!!(q&&LANGS.indexOf(q)>=0));
   var h0=location.hash.slice(1);
-  if(!(h0&&navTo(h0,true)))setHash(ids[0]);
+  if(!navTo(h0,true))setHash(model[0].id);
 })();
 </script>
 </body>
