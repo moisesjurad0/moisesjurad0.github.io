@@ -1,0 +1,18 @@
+name: Feature request
+description: Suggest a change to the portfolio
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is missing or hard to use? Say on which screen size and language.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: What should change? Keep in mind the page stays one file with no build step.
+    validations:
+      required: true
