@@ -9,7 +9,7 @@ The portfolio is hosted on GitHub Pages from the repository root (README, "Deplo
 
 ## Decision
 
-The whole page is `index.html`: the styles are in one `<style>` block and the script in one `<script>` block, with no framework and nothing loaded from another host (no `<link>` to a stylesheet, no `<script src>`, no font or CDN request in the file). The only other files the page uses are one photo, `assets/profile.png`, and the three redirect stubs under `online-cv/` ([ADR 0006](0006-cv-moved-redirect-stubs.md)). An empty `.nojekyll` file, added in the first commit, tells Pages to publish the files as they are instead of running Jekyll. There is no `package.json`, bundler or CI workflow in the repository.
+The whole page is `index.html`: the styles are in one `<style>` block and the script in one `<script>` block, with no framework and nothing loaded from another host (no `<link>` to a stylesheet, no `<script src>`, no font or CDN request in the file). The only other files the page uses are one photo, `assets/profile.jpg`, and the three redirect stubs under `online-cv/` ([ADR 0006](0006-cv-moved-redirect-stubs.md)). An empty `.nojekyll` file, added in the first commit, tells Pages to publish the files as they are instead of running Jekyll. There is no `package.json`, bundler or CI workflow in the repository.
 
 ## Consequences
 
