@@ -1,0 +1,23 @@
+name: links
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    name: Internal links
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4.2.2
+      - uses: actions/setup-python@v5.3.0
+        with:
+          python-version: "3.12"
+      - name: Checker tests
+        run: python -m unittest discover -s tests
+      - name: Broken link, anchor or image
+        run: python -I tools/check_links.py .

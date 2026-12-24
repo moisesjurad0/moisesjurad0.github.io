@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
 ## [Unreleased]
 
 ### Added
+- `tools/check_links.py` and a `links` workflow: CI fails on a broken internal link, anchor or image.
+- MIT `LICENSE`.
 - Cover sections in the README, a design overview and six decision records (ADRs).
 - English and Spanish READMEs, community files and a social preview.
 - A new portrait.

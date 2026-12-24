@@ -7,9 +7,11 @@
 **Portafolio de Moises Jurado: Python Engineer | Backend | DevOps.**
 Proyectos públicos, habilidades y contacto, en un solo archivo HTML.
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Static HTML](https://img.shields.io/badge/stack-static%20HTML-brightgreen.svg)](index.html)
 [![Zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](index.html)
 [![Live site](https://img.shields.io/badge/live-moisesjurad0.github.io-0b57a4.svg)](https://moisesjurad0.github.io)
+[![Links](https://github.com/moisesjurad0/moisesjurad0.github.io/actions/workflows/links.yml/badge.svg)](https://github.com/moisesjurad0/moisesjurad0.github.io/actions/workflows/links.yml)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
 [English](README.md) | Español
@@ -87,7 +89,7 @@ Jekyll y publique los archivos tal cual.
 
 ## Cómo contribuir
 
-Se agradecen los reportes de errores y las correcciones de traducción. Lee [CONTRIBUTING.md](CONTRIBUTING.md).
+Se agradecen los reportes de errores y las correcciones de traducción. Lee [CONTRIBUTING.md](CONTRIBUTING.md). El CI falla ante cualquier enlace, ancla o imagen interna rota (`tools/check_links.py`).
 
 ## Sobre el autor
 
@@ -101,4 +103,4 @@ Se agradecen los reportes de errores y las correcciones de traducción. Lee [CON
 
 ## Licencia
 
-Este repositorio todavía no tiene un archivo de licencia, así que rige el derecho de autor habitual: © Moises Jurado.
+[MIT](LICENSE) © Moises Jurado
