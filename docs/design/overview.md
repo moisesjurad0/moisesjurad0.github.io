@@ -5,16 +5,16 @@ Every claim below points to the file or commit that shows it. Where the reposito
 ## Goals
 
 - Show the author's public projects, skills and contact details in one short, readable pass (README, "What it is").
-- Run from one file with no build step and no third-party requests ([ADR 0001](adr/0001-one-html-file-no-build.md)).
-- Be available in English and Spanish ([ADR 0002](adr/0002-inline-i18n-dictionary-english-default.md)).
-- Fit every slide on one screen, on desktop and phone ([ADR 0003](adr/0003-slides-built-at-runtime-to-fit-one-screen.md)).
+- Run from one file with no build step and no third-party requests ([ADR 0001](../adr/0001-one-html-file-no-build.md)).
+- Be available in English and Spanish ([ADR 0002](../adr/0002-inline-i18n-dictionary-english-default.md)).
+- Fit every slide on one screen, on desktop and phone ([ADR 0003](../adr/0003-slides-built-at-runtime-to-fit-one-screen.md)).
 
 ## Non-goals
 
-- A manual theme switch ([ADR 0005](adr/0005-theme-follows-the-system.md)).
+- A manual theme switch ([ADR 0005](../adr/0005-theme-follows-the-system.md)).
 - Language detection from the browser (`index.html`, comment above `initial`).
 - Analytics, forms or any server-side behavior: the file contains none.
-- Hosting the CV: it is a separate site; this repository only redirects old paths to it ([ADR 0006](adr/0006-cv-moved-redirect-stubs.md)).
+- Hosting the CV: it is a separate site; this repository only redirects old paths to it ([ADR 0006](../adr/0006-cv-moved-redirect-stubs.md)).
 
 ## Requirements
 

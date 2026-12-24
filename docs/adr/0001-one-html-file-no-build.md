@@ -13,7 +13,7 @@ The whole page is `index.html`: the styles are in one `<style>` block and the sc
 
 ## Consequences
 
-- Opening `index.html` from disk works, as does any static host. The headless check in [design.md](../design.md#test-strategy) loads it from `file://`.
+- Opening `index.html` from disk works, as does any static host. The headless check in [design/overview.md](../design/overview.md#test-strategy) loads it from `file://`.
 - Editing the page means editing a single file of about 590 lines in which CSS, markup, copy (the dictionary) and behavior sit together; nothing is split by concern.
 - There is no minifier or linter, so nothing in the repository checks the file automatically.
 
