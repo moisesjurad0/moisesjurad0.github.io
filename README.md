@@ -18,6 +18,12 @@ English | [Español](#español)
 
 ---
 
+## Why
+
+A portfolio is read in a minute, on whatever screen the reader has. This one is built around that: four sections as a deck, every slide sized to fit one screen (a section that does not fit is split into more slides), and no request to any third party, so it opens the same from a server or from disk.
+
+> The page is one file you can read in a sitting. The reasons for each choice are in [docs/adr](docs/adr/).
+
 ## What it is
 
 A horizontal deck with four sections: home, projects, skills and contact. It is a **single HTML file**
@@ -31,6 +37,21 @@ A horizontal deck with four sections: home, projects, skills and contact. It is 
 | **Deck navigation** | Mouse wheel (one gesture, one slide), arrow keys, dots, or swipe. Respects `prefers-reduced-motion`. |
 | **Light and dark** | Follows the system theme (`prefers-color-scheme`). There is no manual toggle. |
 | **Accessible** | Skip link, landmarks, focus states, keyboard-only flow. |
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[index.html loads] --> B[read ?lang= or saved choice, default en]
+    B --> C[applyLang: fill every data-i18n node]
+    C --> D[layout: rebuild slides from the authored sections]
+    D --> E[goTo: dots, counter, nav, hash]
+    F[wheel / keys / swipe / dots / nav links] --> E
+    G[resize] --> D
+    C -. language change .-> D
+```
+
+The slides are rebuilt in the browser each time the window size or the language changes, because translated text changes how much fits. Details in [docs/design.md](docs/design.md).
 
 ## Run it
 
@@ -46,6 +67,18 @@ Or just double-click `index.html`.
 
 GitHub Pages serves the repository root from `main`. The empty `.nojekyll` file tells Pages to skip
 Jekyll and publish the files as they are.
+
+## FAQ
+
+**What does it not do?** No analytics, no forms, no manual theme switch and no language detection from the browser: it opens in English until you choose. There are no automated tests or CI in this repository; [docs/design.md](docs/design.md#test-strategy) lists what was checked and what was not.
+
+**When is this the wrong shape?** For content that changes often or grows past a few sections: copy, markup and script share one file, so every edit touches the same place ([ADR 0001](docs/adr/0001-one-html-file-no-build.md)).
+
+## Documentation
+
+- [docs/design.md](docs/design.md): goals, requirements, architecture, failure modes, what was checked
+- [docs/adr/](docs/adr/): why it is built this way (0001 to 0006)
+- [docs/README.md](docs/README.md): index of the above
 
 ## Related
 
